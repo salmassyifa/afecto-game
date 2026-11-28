@@ -164,7 +164,12 @@ test.describe('pause and close', () => {
     await page.clock.install();
     await boot(page);
     await page.locator('#pOpen').click();
-    await page.clock.runFor(61_000);
+    // Step the fake clock one 100 ms game tick at a time: fastForward fires each due timer
+    // once, so the shift's interval ticks 600 times while the 3D scene renders only once per
+    // step. runFor would render every 16 ms frame, which is too slow on software WebGL.
+    for (let step = 0; step < 700 && (await shift(page)) !== null; step++) {
+      await page.clock.fastForward(100);
+    }
 
     await expect(page.locator('#mbox')).toContainText('Closing time');
     expect(await shift(page)).toBeNull();
