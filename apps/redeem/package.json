@@ -1,0 +1,12 @@
+{
+  "name": "@afecto/redeem",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Staff voucher redemption page (PRD L5, RFC §6)",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}

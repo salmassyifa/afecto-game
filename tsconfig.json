@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/data" },
+    { "path": "packages/core" },
+    { "path": "apps/game" },
+    { "path": "apps/redeem" },
+    { "path": "e2e" }
+  ]
+}

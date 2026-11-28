@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afecto: Brew &amp; Bond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, cosy shop-building game for Afecto regulars
+   IDEA your own Afecto, seen from above like a floor plan pinned behind the counter, and from the street
+   PICTURE the live floor plan: counter, staff, tables filling with guests, dirty cups to clear
+   COLOUR espresso housing, milk-foam cards, Afecto heart red accent, caramel for coins and stars
+   TYPE Fredoka display + Nunito text
+   LAYOUT laptop: floor plan left, orders and cup right; phone: plan, orders, cup stacked */
+:root{color-scheme:dark;--esp:#2b1a12;--esp2:#3e271c;--esp3:#55372a;--foam:#f8f0e5;--foam2:#efe2d0;--ink:#2b1a12;--soft:#7a5a48;--heart:#e2475b;--heart2:#c13348;--car:#e0a148;--mint:#7cc6b4;--line:#d9c6ae}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{background:#2b1a12}
+body{min-height:100vh;background:var(--esp);color:var(--foam);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 20% 0,#4a2d20 0,transparent 50%),radial-gradient(circle at 90% 30%,#3a2218 0,transparent 40%)}
+h1,h2,h3,.disp{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.1}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand b{font-family:Fredoka,sans-serif;font-size:28px;font-weight:700}
+.brand span{font-size:13px;color:#d9bfa6;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--esp2);border:1px solid var(--esp3);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.xp{height:8px;background:var(--esp3);border-radius:9px;overflow:hidden;width:80px}
+.xp>div{height:100%;background:var(--foam);border-radius:9px;transition:width .3s}
+.stars{color:var(--car);letter-spacing:1px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:0;z-index:5;background:var(--esp)}
+.tabs button{background:var(--esp2);color:#e9d6c2;flex:1 0 auto}
+.tabs button[aria-selected=true]{background:var(--foam);color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--foam);color:var(--ink);border-radius:18px;padding:16px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.planbox{position:relative;background:var(--foam);color:var(--ink);border-radius:18px;padding:12px}
+.plan{width:100%;max-width:min(100%,60vh);margin:0 auto;display:block;border-radius:12px;touch-action:manipulation}
+.plan [data-cell]{cursor:pointer}
+.stat{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:800;color:var(--soft);margin-bottom:8px}
+.stat b{color:var(--ink)}
+.warn{background:#ffe3e7;color:var(--heart2);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px;margin-bottom:8px}
+.hud{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.hud:not(:empty){margin-bottom:8px}
+.hud div{background:rgba(43,26,18,.88);color:var(--foam);border-radius:10px;padding:2px 10px;font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;white-space:nowrap}
+.hud .gold{background:var(--car);color:var(--ink)}
+.counter{background:var(--foam);color:var(--ink);border-radius:18px;padding:14px 16px 16px}
+.queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:120px}
+.cust{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left;color:var(--ink);display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 8px;align-items:center;font-weight:600;min-height:0}
+.cust.sel{border-color:var(--heart);box-shadow:0 0 0 3px rgba(226,71,91,.25)}
+.cust.vip{background:linear-gradient(#fff6dc,#fff)}
+.cust .nm{font-family:Fredoka,sans-serif;font-size:16px;line-height:1.1}
+.cust small{display:block;font-size:12px;font-weight:800}
+.cust .rc{grid-column:1/-1;font-size:12px;color:var(--soft)}
+.pat{grid-column:1/-1;width:100%;height:8px;background:var(--foam2);border-radius:9px;overflow:hidden}
+.pat div{height:100%;background:var(--mint);border-radius:9px}
+.empty{grid-column:1/-1;display:grid;place-items:center;text-align:center;color:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:12px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.cup{width:96px;height:112px}
+.ings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ing{background:var(--foam2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;font-size:12px;line-height:1.1;min-height:54px}
+.ing i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(43,26,18,.25)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.primary{background:var(--heart);color:#fff}.primary:hover:not(:disabled){background:var(--heart2)}
+.ghost{background:var(--foam2);color:var(--ink)}
+.dark{background:var(--esp2);color:var(--foam)}
+.status{min-height:42px;margin-top:10px;font-weight:800;color:var(--soft);font-size:14px}
+.status.good{color:#2f7a52}.status.bad{color:var(--heart2)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+details{margin-top:10px}summary{cursor:pointer;font-weight:800;min-height:32px}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px;font-size:14px}
+.book .lk{color:#b9a08c}
+.h2{font-size:26px;margin-bottom:4px}
+.sec{margin-top:16px}
+.note{font-size:13px;color:#cdb39c;margin-top:12px}
+.card .note,.planbox .note{color:var(--soft)}
+.scene{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:800/260;max-height:240px;width:100%;margin:10px 0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.build{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tool{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;color:var(--ink);font-weight:700;font-size:13px;line-height:1.3;min-height:58px}
+.tool b{display:block;font-family:Fredoka,sans-serif;font-size:15px;font-weight:600}
+.tool.on{border-color:var(--heart);box-shadow:0 0 0 3px rgba(226,71,91,.25)}
+.exp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff3d6;border-radius:14px;padding:12px;margin-top:10px}
+.exp div{flex:1 1 220px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.tierc{background:#fff;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800;color:var(--soft);border:2px solid transparent;line-height:1.3}
+.tierc b{display:block;font-family:Fredoka,sans-serif;font-size:14px;font-weight:600;color:var(--ink)}
+.tierc.done{background:#e6f4ee}.tierc.now{border-color:var(--heart)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:10px}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:18px}.item p{margin:0;font-size:14px;color:var(--soft)}
+.item.own{border-color:var(--mint)}
+.item .row{margin-top:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 160px;width:auto}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);width:100%}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.sum div{background:#fff;border-radius:14px;padding:10px 12px}
+.sum b{display:block;font-family:Fredoka,sans-serif;font-size:24px;line-height:1.1}
+.sum span{font-size:13px;color:var(--soft);font-weight:700}
+.rewards{display:grid;gap:6px;margin-top:8px;font-size:15px}
+.rewards div{display:flex;gap:10px;align-items:center}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.t3{background:var(--car);color:var(--ink)}.t10{background:#f3c9a2;color:var(--ink)}.t50{background:var(--foam2);color:var(--ink)}
+.board{width:100%;border-collapse:collapse;font-size:15px}
+.board td,.board th{padding:7px 6px;border-bottom:1px solid var(--foam2);text-align:left}
+.board th{font-size:13px;color:var(--soft);font-weight:800}
+.board td.n,.board th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board tr.me td{background:#ffe3e7;font-weight:800}
+.board .rk{width:40px;font-weight:800}
+.board button{min-height:34px;padding:0 10px;font-size:13px}
+.scroll{overflow-x:auto;max-height:480px;overflow-y:auto}
+.box{background:#fff;border-radius:14px;padding:12px;margin-top:8px}
+.ch{border-left:5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;margin-top:10px}
+.ch.now{border-left-color:var(--heart)}.ch.lock{opacity:.55}
+.ch h3{font-size:20px}.ch p{margin:6px 0 0}
+.ch small{font-weight:800;color:var(--soft)}
+#modal{position:fixed;inset:0;background:rgba(20,10,6,.6);display:none;place-items:center;padding:16px;z-index:20}
+#modal.on{display:grid}
+#modal .card{max-width:460px;width:100%;text-align:center;max-height:calc(100vh - 32px);overflow:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:var(--foam);color:var(--ink);padding:10px 18px;border-radius:14px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .3s;z-index:30;max-width:calc(100% - 32px)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(40px,9vw,60px);font-weight:700;line-height:1}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}#toast{transition:none}}
+@media(max-width:820px){.play,.build{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.plan{max-width:min(100%,36vh)}.ing{font-size:11px}.brand b{font-size:24px}.board{font-size:13px}.hide-s{display:none}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:80px minmax(0,1fr)}.cup{width:80px;height:94px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h20v10a10 10 0 0 1-20 0z" fill="#f8f0e5"/><path d="M28 16h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#f8f0e5" stroke-width="3"/><path d="M18 27c-4-3-6-5-6-7.5a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 2.5-2 4.5-6 7.5z" fill="#e2475b"/><path d="M14 4c-2 3 2 4 0 7M20 3c-2 3 2 4 0 7" stroke="#e0a148" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>Afecto</b><br><span>Brew &amp; Bond</span></div></div>
+    <div class="chips" id="chips"></div>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-v="cafe" aria-selected="true">Open shop</button>
+    <button role="tab" data-v="build" aria-selected="false">Build</button>
+    <button role="tab" data-v="staff" aria-selected="false">Staff</button>
+    <button role="tab" data-v="league" aria-selected="false">Leaderboard</button>
+    <button role="tab" data-v="story" aria-selected="false">Story</button>
+  </nav>
+  <main>
+    <section class="view on" id="v-cafe">
+      <div class="play">
+        <div class="planbox">
+          <div class="stat" id="cstat"></div>
+          <div id="cwarn"></div>
+          <div class="hud" id="hud"></div>
+          <div id="plan"></div>
+          <p class="note hide-s" style="margin-bottom:0">Served guests sit and stay longer when comfort is high. When they leave, tap a table with a dirty cup to clear it, or hire a Busser.</p>
+        </div>
+        <div class="counter" id="counter">
+          <div class="queue" id="queue"></div>
+          <div class="bar">
+            <svg class="cup" id="cup" viewBox="0 0 120 140" aria-label="Your cup"></svg>
+            <div>
+              <div class="ings" id="ings"></div>
+              <div class="acts">
+                <button class="primary" id="serve">Serve</button>
+                <button class="ghost" id="trash">Empty cup</button>
+                <button class="dark" id="start">Open for business</button>
+              </div>
+            </div>
+          </div>
+          <div class="status" id="status"></div>
+          <details><summary>Menu and recipes</summary><div class="book" id="book"></div></details>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="v-build"><div class="card" id="build"></div></section>
+    <section class="view" id="v-staff"><div class="card" id="staff"></div></section>
+    <section class="view" id="v-league"><div class="card" id="league"></div></section>
+    <section class="view" id="v-story"><div class="card" id="story"></div></section>
+  </main>
+</div>
+<div id="modal" role="dialog" aria-modal="true"><div class="card" id="mbox"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const R=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0)%2147483646+1;}
+function rng(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
+function weekStart(d=new Date()){return new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));}
+const weekKey=()=>dkey(weekStart());
+
+/* ---------- game data (from the Brew & Bond design) ---------- */
+const ING={shot:['Espresso','#5a2e1a',1],water:['Hot water','#b0764a',1],milk:['Steamed milk','#f1dcc0',1],foam:['Foam','#fffaf2',2],ice:['Ice','#cfe9f2',5],choc:['Chocolate','#3b1d12',12],caramel:['Caramel','#d9902f',18],honey:['Honey','#f0b82e',25]};
+const DRINKS=[['Espresso',['shot'],1,30],['Americano',['shot','water'],1,35],['Latte',['shot','milk','foam'],2,45],['Iced Coffee',['ice','shot','water'],5,40],['Cortado',['shot','milk'],7,40],['Cappuccino',['shot','foam','foam'],8,45],['Mocha',['shot','choc','milk','foam'],12,55],['Flat White',['shot','shot','milk'],14,50],['Afecto House Special',['shot','shot','caramel','milk','foam'],18,70],['Iced Caramel Latte',['ice','shot','caramel','milk'],22,60],['Honey Latte',['shot','honey','milk','foam'],25,60]].map(([n,r,lv,p])=>({n,r,lv,p}));
+const TIERS=[{n:'Kiosk',lv:1,g:4,staff:1,fee:0,un:'Basic espresso, 2 tables'},{n:'Corner Café',lv:5,g:6,staff:3,fee:500,un:'Cashier, Busser, Iced Coffee, plants'},{n:'Neighborhood Bistro',lv:10,g:8,staff:5,fee:2000,un:'Baristas, pastry display, sofas'},{n:'Afecto Flagship',lv:20,g:12,staff:8,fee:6000,un:'Floor Manager, outdoor patio, live music stage'}];
+const ITEMS={table:{n:'Small table',c:40,cf:2,s:2,t:0},stool:{n:'Bar stool',c:20,cf:1,s:1,t:0},lamp:{n:'Warm lamp',c:35,cf:3,s:0,t:0},art:{n:'Wall art',c:60,cf:5,s:0,t:0},plant:{n:'Plant',c:30,cf:4,s:0,t:1},sofa:{n:'Sofa',c:120,cf:8,s:2,t:2},pastry:{n:'Pastry display',c:150,cf:3,s:0,t:2,x:'+30% pastry sales'},communal:{n:'Communal table',c:160,cf:4,s:4,t:3},patio:{n:'Patio table',c:100,cf:6,s:2,t:3},stage:{n:'Live music stage',c:400,cf:20,s:0,t:3}};
+const STAFF=[{id:'cashier',n:'Cashier',lv:5,w:15,max:1,d:'Takes orders, so customers wait longer: +15% patience.'},{id:'busser',n:'Cleaner / Busser',lv:5,w:10,max:1,d:'Clears a dirty table every 2 seconds so new guests can sit.'},{id:'junior',n:'Junior Barista',lv:10,w:25,max:2,d:'Brews an order every 9 seconds. Makes a mistake 12% of the time.'},{id:'senior',n:'Senior Barista',lv:10,w:40,max:1,d:'Brews an order every 5 seconds. Only 2% mistakes.'},{id:'chef',n:'Pastry Chef',lv:15,w:35,max:1,d:'Guests buy pastries before leaving. More with high comfort.'},{id:'manager',n:'Floor Manager',lv:15,w:45,max:1,d:'All staff work 25% faster, and customers get +10% patience.'}];
+const STORY=[
+ {lv:0,t:'Prologue: The Humble Cart',p:'You inherit a tiny, slightly rundown corner lot with a single vintage espresso machine and a big dream: to bring the warmth and community spirit of Afecto to the neighborhood. Armed with passion, a broom and a bag of Afecto’s house-blend beans, you are cashier, barista and cleaner all at once.',g:'Open for business and serve your first guests.'},
+ {lv:1,t:'Act I: The Solo Hustle',p:'Word spreads about a new barista who puts genuine care into every cup. Regulars recognise your dedication, but doing everything alone is exhausting. To grow, reinvest your tips into better seating and, soon, your first helping hand.',g:'Reach level 5, expand to the Corner Café and hire a Cashier or Busser.'},
+ {lv:6,t:'Act II: Growing the Family',p:'With a Cashier taking orders, you can focus on latte art and brewing speed. A local food blogger is coming. Impress them with fast service and a cozy room and Afecto becomes a local hotspot. Patio seating and specialists like Pastry Chefs follow.',g:'Serve the Food Blogger while their patience is green, then reach the Neighborhood Bistro.'},
+ {lv:16,t:'Act III: The Community Hub',p:'Afecto is now the heart of the city. Musicians play in the corner, students study at the communal tables, and the smell of fresh roasting fills the street. You run a full team and compete with other Afecto Branch Owners to be named Flagship of the Week.',g:'Open the Afecto Flagship and finish a week at #1 on the leaderboard.'}];
+const VIPS=['Coffee Critic','Influencer','Food Blogger'];
+const NAMES=['Mariam K.','Omar S.','Lina H.','Karim B.','Sofia R.','Yusuf A.','Nadia T.','Hassan M.','Leila F.','Ziad N.','Rana D.','Tariq J.','Maya G.','Sami E.','Dana W.','Adam L.','Huda C.','Jad P.','Noor V.','Fadi O.','Reem Q.','Bilal U.','Elias Y.','Aya I.','Rami K.','Lara S.','Majd H.','Tala B.','Nabil R.','Zeina A.','Fares T.','Hiba M.','Wael F.','Jana N.','Khaled D.','Mira J.','Basel G.','Yara E.','Sara W.','Ali L.','Dina C.','Nour P.','Ghassan V.','Rita O.','Hadi Q.','Lama U.','Issa Z.','Joud Y.','Malek I.','Celine K.','Nizar S.','Farah H.','Amir B.','Rasha R.','Kamal A.','Hala T.','Ziyad M.','Lubna F.','Mazen N.','Sana D.','Walid J.','Ruba G.','Tamer E.','Nisreen W.','Bassam L.','Ghada C.','Imad P.','Rula V.','Fouad O.','Mona Q.','Anas U.','Dima Z.','Saeed Y.','Iman I.','Shadi K.','Hind S.','Yasmin H.','Ayman B.','Rima N.'];
+const LS='afecto-brew-bond-v2',MAXL=30;
+
+const need=n=>Math.round(100*Math.pow(1.1,n-1));
+function lvInfo(xp){let l=1,acc=0;while(l<MAXL&&xp>=acc+need(l)){acc+=need(l);l++;}return{l,into:xp-acc,need:l<MAXL?need(l):0};}
+const lvStart=l=>{let a=0;for(let i=1;i<l;i++)a+=need(i);return a;};
+const idx=(r,c,n)=>r*n+c, doorOf=n=>idx(n-1,Math.floor(n/2),n);
+function mkGrid(n){return{n,cells:Array(n*n).fill('')};}
+
+let S;
+function fresh(){const g=mkGrid(4);g.cells[idx(2,0,4)]='table';g.cells[idx(2,3,4)]='table';
+  return{v:2,name:'My Afecto',xp:0,coins:150,tier:0,grid:g,staff:{},week:0,weekId:weekKey(),dayId:'',sat:[],boost:0,boostUntil:0,golden:false,receipts:[],receiptsToday:0,likes:[],story:-1,blogger:false,bloggerDone:false,shifts:0,lastWeek:null,best:0};}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+const level=()=>lvInfo(S.xp).l;
+const staffCount=()=>Object.values(S.staff).reduce((a,b)=>a+b,0);
+const wages=()=>STAFF.reduce((a,r)=>a+(S.staff[r.id]||0)*r.w,0);
+const boostOn=()=>Date.now()<S.boostUntil;
+
+/* ---------- layout analysis: walking paths, comfort, seats ---------- */
+function analyze(g,golden){const n=g.n,cells=g.cells,d=doorOf(n),reach=new Set([d]),st=[d];
+  const nb=i=>{const r=Math.floor(i/n),c=i%n;return[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b])=>a>=1&&a<n&&b>=0&&b<n).map(([a,b])=>a*n+b);};
+  while(st.length){const i=st.pop();nb(i).forEach(j=>{if(!reach.has(j)&&!cells[j]){reach.add(j);st.push(j);}});}
+  let ok=false;for(let c=0;c<n;c++)if(reach.has(n+c))ok=true;
+  let comfort=golden?15:0,seats=0,pastry=false;const active=new Set(),blocked=new Set();
+  cells.forEach((k,i)=>{if(!k)return;const it=ITEMS[k];comfort+=it.cf;if(k==='pastry')pastry=true;if(it.s){if(nb(i).some(j=>reach.has(j))){active.add(i);seats+=it.s;}else blocked.add(i);}});
+  return{reach,ok,comfort,seats,active,blocked,pastry};}
+function popVal(a){a=a||analyze(S.grid,S.golden);const sat=S.sat.length?S.sat.reduce((x,y)=>x+y,0)/S.sat.length:0.5;return Math.max(1,Math.min(5,1+S.tier*0.4+Math.min(1.5,a.comfort/60)+sat*1.2+S.boost));}
+const starStr=v=>{const h=Math.round(v*2)/2;return '★'.repeat(Math.floor(h))+(h%1?'½':'');};
+function rec(v){S.sat.push(v);if(S.sat.length>20)S.sat.shift();}
+
+/* ---------- rollover ---------- */
+function rivalsFor(wk,f){return NAMES.map(n=>{const r=rng(hash(wk+n));const pot=1500+40000*Math.pow(r(),2.2);const lv=1+Math.floor(r()*30);return{n,lv,net:Math.round(pot*Math.pow(f,.9)*(.92+.08*r()))};});}
+function weekFrac(){const s=weekStart().getTime();return Math.min(1,Math.max(0.02,(Date.now()-s)/(7*864e5)));}
+function voucher(rank){if(rank<=3)return'50% off any drink or food';if(rank<=10)return'25% off any drink or food';if(rank<=50)return'10% off, or a free topping or upsize';return'';}
+function code(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='AFC-';for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return c;}
+function rollover(){const wk=weekKey();
+  if(S.weekId!==wk){if(S.week>0){const all=rivalsFor(S.weekId,1);const rank=1+all.filter(x=>x.net>S.week).length;const v=voucher(rank);S.lastWeek={rank,net:S.week,v,code:v?code():''};}S.week=0;S.weekId=wk;}
+  const d=dkey(new Date());if(S.dayId!==d){S.dayId=d;S.receiptsToday=0;S.likes=[];}}
+
+/* ---------- header ---------- */
+function rChips(){if(S.grid&&$('#cstat'))rStat();const L=lvInfo(S.xp),p=popVal();
+  $('#chips').innerHTML=`<span class="chip">Lv ${L.l} <span class="xp" title="XP"><div style="width:${L.need?Math.round(100*L.into/L.need):100}%"></div></span></span><span class="chip"><i style="background:var(--car)"></i>${fmt(S.coins)} coins</span><span class="chip" title="Popularity"><span class="stars">${starStr(p)}</span> ${(Math.round(p*2)/2).toFixed(1)}</span><span class="chip hide-s"><i style="background:var(--heart)"></i>${fmt(S.week)} this week</span>`;}
+function addXP(x){const before=level();S.xp+=x;const after=level();if(after<=before)return;
+  const un=[];DRINKS.forEach(d=>{if(d.lv>before&&d.lv<=after)un.push(d.n);});STAFF.forEach(s=>{if(s.lv>before&&s.lv<=after)un.push(s.n+' (hire on Staff)');});TIERS.forEach(t=>{if(t.lv>before&&t.lv<=after&&t.lv>1)un.push(t.n+' expansion (Build)');});
+  let ch=-1;STORY.forEach((s,i)=>{if(i>0&&s.lv>before&&s.lv<=after)ch=i;});
+  if(before<6&&after>=6&&!S.bloggerDone)S.blogger=true;
+  if(ch>0){S.story=ch;storyModal(ch,un);}else modal(`<h2 class="h2">Level up!</h2><p class="big" style="color:var(--heart)">${after}</p>${un.length?`<p>Unlocked: ${un.join(', ')}</p>`:''}`);
+  rIngs();rBook();}
+function storyModal(i,un){const s=STORY[i];modal(`<h2 class="h2">${s.t}</h2><p style="text-align:left">${s.p}</p><p style="text-align:left"><b>Goal:</b> ${s.g}</p>${un&&un.length?`<p style="text-align:left">Unlocked: ${un.join(', ')}</p>`:''}`,'<button class="primary" id="mOk">Continue</button>');}
+
+/* ---------- floor plan drawing ---------- */
+function glyph(k,x,y){switch(k){
+  case'table':return`<rect x="${x+3}" y="${y+14}" width="6" height="12" rx="2" fill="#9c6447"/><rect x="${x+31}" y="${y+14}" width="6" height="12" rx="2" fill="#9c6447"/><circle cx="${x+20}" cy="${y+20}" r="10" fill="#c98a5f" stroke="#8d5a3a" stroke-width="2"/>`;
+  case'stool':return`<circle cx="${x+20}" cy="${y+20}" r="8" fill="#9c6447"/><circle cx="${x+20}" cy="${y+20}" r="4" fill="#c98a5f"/>`;
+  case'lamp':return`<circle cx="${x+20}" cy="${y+20}" r="14" fill="#ffe7a8" opacity=".7"/><circle cx="${x+20}" cy="${y+20}" r="5" fill="#f0b82e"/>`;
+  case'art':return`<rect x="${x+7}" y="${y+9}" width="26" height="22" fill="#fff" stroke="#2b1a12" stroke-width="3"/><path d="M${x+11} ${y+27} l6 -9 5 6 4 -4 4 7z" fill="#e2475b"/>`;
+  case'plant':return`<rect x="${x+13}" y="${y+22}" width="14" height="12" rx="3" fill="#b8774a"/><circle cx="${x+15}" cy="${y+17}" r="7" fill="#3f8a5a"/><circle cx="${x+25}" cy="${y+16}" r="7" fill="#2f7a4a"/><circle cx="${x+20}" cy="${y+11}" r="7" fill="#4c9a66"/>`;
+  case'sofa':return`<rect x="${x+3}" y="${y+8}" width="34" height="9" rx="4" fill="#c13348"/><rect x="${x+3}" y="${y+14}" width="34" height="18" rx="6" fill="#e2475b"/>`;
+  case'pastry':return`<rect x="${x+4}" y="${y+9}" width="32" height="22" rx="4" fill="#fff8ec" stroke="#c9ced6" stroke-width="2"/><circle cx="${x+12}" cy="${y+20}" r="4" fill="#d9902f"/><circle cx="${x+20}" cy="${y+20}" r="4" fill="#8a4f2a"/><circle cx="${x+28}" cy="${y+20}" r="4" fill="#f0b82e"/>`;
+  case'communal':return`<rect x="${x+5}" y="${y+12}" width="30" height="16" rx="3" fill="#a4553b"/><rect x="${x+8}" y="${y+4}" width="9" height="6" rx="2" fill="#9c6447"/><rect x="${x+23}" y="${y+4}" width="9" height="6" rx="2" fill="#9c6447"/><rect x="${x+8}" y="${y+30}" width="9" height="6" rx="2" fill="#9c6447"/><rect x="${x+23}" y="${y+30}" width="9" height="6" rx="2" fill="#9c6447"/>`;
+  case'patio':return`<circle cx="${x+20}" cy="${y+20}" r="16" fill="#f8f0e5" stroke="#e2475b" stroke-width="4" stroke-dasharray="6 4"/><circle cx="${x+20}" cy="${y+20}" r="3" fill="#2b1a12"/>`;
+  case'stage':return`<rect x="${x+2}" y="${y+2}" width="36" height="36" rx="6" fill="#3e271c"/><path d="M${x+24} ${y+9} v16 a4 4 0 1 1 -3 -4 v-9 l-8 2 v13 a4 4 0 1 1 -3 -4 v-14z" fill="#ffd257"/>`;}return'';}
+function seatPos(k,x,y,j){if(k==='stool')return[x+20,y+20];if(k==='communal')return[[x+12,y+7],[x+28,y+7],[x+12,y+33],[x+28,y+33]][j];if(k==='sofa')return[x+12+j*16,y+22];return[[x+6,y+20],[x+34,y+20]][j];}
+function planSVG(g,mode,a,seats,crew,golden){const n=g.n,C=40,W=n*C;let s=`<svg class="plan" viewBox="0 0 ${W} ${W}" role="img" aria-label="Floor plan, ${n} by ${n}">`;
+  for(let i=0;i<n*n;i++){const r=Math.floor(i/n),c=i%n;s+=`<rect x="${c*C}" y="${r*C}" width="${C}" height="${C}" fill="${(r+c)%2?'#ead5b8':'#e3cba8'}"/>`;if(mode==='edit'&&r>0&&!g.cells[i]&&a.reach.has(i))s+=`<rect x="${c*C+1}" y="${r*C+1}" width="${C-2}" height="${C-2}" fill="#7cc6b4" opacity=".22"/>`;}
+  s+=`<rect x="0" y="0" width="${W}" height="${C}" fill="#55372a"/><rect x="3" y="24" width="${W-6}" height="13" rx="4" fill="#6e3a2a"/><rect x="6" y="5" width="26" height="17" rx="3" fill="${golden?'#ffd257':'#c9ced6'}"/><rect x="12" y="10" width="14" height="5" fill="#2b1a12"/>`;
+  (crew||[]).forEach((p,j)=>{const x=50+j*28;if(x>W-12)return;s+=`<circle cx="${x}" cy="15" r="9" fill="${p}"/><rect x="${x-8}" y="3" width="16" height="4" rx="2" fill="#e2475b"/>`;});
+  const d=doorOf(n),dx=(d%n)*C;s+=`<rect x="${dx+4}" y="${W-7}" width="${C-8}" height="7" rx="2" fill="#e2475b"/>`;
+  g.cells.forEach((k,i)=>{if(!k)return;const x=(i%n)*C,y=Math.floor(i/n)*C,bl=a.blocked.has(i);s+=`<g opacity="${bl?.4:1}">${glyph(k,x,y)}</g>`;if(bl)s+=`<rect x="${x+2}" y="${y+2}" width="${C-4}" height="${C-4}" fill="none" stroke="#c13348" stroke-width="2" stroke-dasharray="4 3"/>`;});
+  (seats||[]).forEach(t=>{const k=g.cells[t.i],x=(t.i%n)*C,y=Math.floor(t.i/n)*C,[px,py]=seatPos(k,x,y,t.k);
+    if(t.st==='occ')s+=`<circle cx="${px}" cy="${py}" r="6" fill="hsl(${t.h} 55% 55%)" stroke="#fff" stroke-width="1.5"/>`;
+    else if(t.st==='dirty')s+=`<circle cx="${px}" cy="${py}" r="5.5" fill="#fff" stroke="#7a4a33" stroke-width="2"/><circle cx="${px}" cy="${py}" r="2.2" fill="#7a4a33"/>`;});
+  if(mode!=='view')for(let i=n;i<n*n;i++){const x=(i%n)*C,y=Math.floor(i/n)*C;s+=`<rect data-cell="${i}" x="${x}" y="${y}" width="${C}" height="${C}" fill="transparent"/>`;}
+  return s+'</svg>';}
+function crewColors(){const c=['#c98a5f'];if(S.staff.cashier)c.push('#8a5a3c');for(let j=0;j<(S.staff.junior||0);j++)c.push('#d6a27a');if(S.staff.senior)c.push('#6b3f2a');if(S.staff.chef)c.push('#f3e3cc');if(S.staff.manager)c.push('#3e271c');if(S.staff.busser)c.push('#b07a55');return c;}
+
+/* ---------- café (service) ---------- */
+let shift=null,cup=[],sel=null,cid=0;
+const unlocked=()=>DRINKS.filter(d=>d.lv<=level());
+function patienceMax(a){const l=level();return Math.max(12,22-0.25*l)*(S.staff.cashier?1.15:1)*(S.staff.manager?1.1:1)*(a.ok?1:0.67);}
+function rCafe(){rStat();rPlan();rQueue();rHud();}
+function rStat(){const a=shift?shift.a:analyze(S.grid,S.golden),p=popVal(a);
+  $('#cstat').innerHTML=`<span>${TIERS[S.tier].n} · ${S.grid.n}×${S.grid.n}</span><span>Popularity <b class="stars">${starStr(p)}</b></span><span>Comfort <b>${a.comfort}</b></span><span>Seats <b>${a.seats}</b></span>${boostOn()?'<span style="color:#b07a1c">Double earnings on</span>':''}`;
+  $('#cwarn').innerHTML=a.ok?(a.blocked.size?`<div class="warn">${a.blocked.size} seat item${a.blocked.size>1?'s are':' is'} boxed in and can't be used. Fix it on Build.</div>`:''):'<div class="warn">The walking path from the door to the counter is blocked, so service is slower. Fix it on Build.</div>';}
+function rPlan(){const a=shift?shift.a:analyze(S.grid,S.golden);$('#plan').innerHTML=planSVG(S.grid,'live',a,shift?shift.seats:[],crewColors(),S.golden);}
+function startShift(){if(shift)return shift.paused?resume():pause();rollover();const a=analyze(S.grid,S.golden);
+  const seats=[];a.active.forEach(i=>{for(let k=0;k<ITEMS[S.grid.cells[i]].s;k++)seats.push({i,k,st:'free',t:0,h:0});});
+  const bar=[];for(let j=0;j<(S.staff.junior||0);j++)bar.push({n:'Junior barista',t:9,iv:9,err:.12});if(S.staff.senior)bar.push({n:'Senior barista',t:5,iv:5,err:.02});
+  shift={t:60,q:[],a,seats,bar,next:0.4,rev:0,served:0,lost:0,bus:2,paused:false,pastries:0};cup=[];sel=null;rCup();
+  $('#start').textContent='Pause';status(S.tier===0&&!staffCount()?'You are the solo founder: take orders, brew, serve and clear tables.':'Open for business!','');shift.iv=setInterval(tick,100);rCafe();}
+const free=()=>shift.seats.filter(x=>x.st==='free').length;
+function canSpawn(){const s=shift;if(s.q.length>=4)return false;return s.seats.length?free()>s.q.length:s.q.length<1;}
+function spawn(){const s=shift,pop=popVal(s.a);let vip=null,blog=false;
+  if(S.blogger){vip='Food Blogger';blog=true;S.blogger=false;}else if(pop>=3&&Math.random()<0.06+0.05*(pop-3))vip=pick(VIPS);
+  const un=unlocked(),w=un.map((d,i)=>1+i*0.5);let t=Math.random()*w.reduce((a,b)=>a+b,0),d=un[0];for(let i=0;i<un.length;i++){t-=w[i];if(t<=0){d=un[i];break;}}
+  const pm=patienceMax(s.a)*(0.85+d.r.length*0.08)*(vip?0.85:1);s.q.push({id:++cid,d,p:pm,left:pm,vip,blog});if(sel==null)sel=s.q[0].id;rQueue();}
+function tick(){const s=shift,spd=(S.staff.manager?1.25:1)*(s.a.ok?1:0.6);let ch=false;s.t-=0.1;
+  s.q.forEach(c=>c.left-=0.1);const gone=s.q.filter(c=>c.left<=0);
+  if(gone.length){gone.forEach(c=>{rec(0);s.lost++;if(c.vip)S.boost=Math.max(-1,S.boost-.25);if(c.blog)S.blogger=true;});s.q=s.q.filter(c=>c.left>0);if(!s.q.find(c=>c.id===sel))sel=s.q[0]?.id??null;status('A customer gave up waiting and left.','bad');rQueue();rChips();}
+  s.seats.forEach(x=>{if(x.st==='occ'){x.t-=0.1;if(x.t<=0){x.st='dirty';second();ch=true;}}});
+  if(S.staff.busser){s.bus-=0.1*spd;if(s.bus<=0){s.bus=2;const d=s.seats.find(x=>x.st==='dirty');if(d){d.st='free';ch=true;}}}
+  s.bar.forEach(b=>{b.t-=0.1*spd;if(b.t<=0){b.t=b.iv;if(shift)autoServe(b);}});
+  if(!shift)return;
+  s.next-=0.1;if(s.next<=0){if(canSpawn())spawn();s.next=Math.max(1.2,4.2-0.55*popVal(s.a))*R(.8,1.2);}
+  s.q.forEach(c=>{const b=document.getElementById('pb'+c.id);if(b){const f=c.left/c.p;b.style.width=(100*f)+'%';b.style.background=f>.6?'var(--mint)':f>.3?'var(--car)':'var(--heart)';}});
+  if(ch){rPlan();if(!s.q.length)rQueue();}rHud();if(s.t<=0)endShift();}
+function second(){const s=shift,cf=s.a.comfort,mult=boostOn()?2:1;
+  if(S.staff.chef){if(Math.random()<Math.min(.75,.2+cf/200)*(s.a.pastry?1.3:1)){gain(Math.round(25*(1+Math.min(.5,cf/150))*mult));s.pastries++;}}
+  else if(cf>=30&&Math.random()<cf/300)gain(Math.round(20*mult));}
+function gain(e){shift.rev+=e;S.coins+=e;rChips();}
+function earnings(c,p){const base=c.d.p,tipPct=p>0.6?(0.2+0.3*(p-0.6)/0.4)*(S.golden?1.1:1):0,tip=base*tipPct,cb=base*Math.min(0.5,shift.a.comfort/150),mult=(c.vip?2:1)*(boostOn()?2:1);return{base,tip:Math.round(tip),cb:Math.round(cb),mult,total:Math.round((base+tip+cb)*mult),pct:Math.round(tipPct*100)};}
+function complete(c,who){const s=shift,p=c.left/c.p,e=earnings(c,p);gain(e.total);s.served++;rec(p>0.3?1:0.5);
+  if(c.vip){if(p>0.6){S.boost=Math.min(1,S.boost+(c.blog?.5:.25));if(c.blog){S.bloggerDone=true;toast('The Food Blogger loved it. Afecto is a local hotspot!');}}else{if(p<0.3)S.boost=Math.max(-1,S.boost-.25);if(c.blog&&!S.bloggerDone)S.blogger=true;}}
+  s.q=s.q.filter(x=>x!==c);if(sel===c.id)sel=s.q[0]?.id??null;
+  const seat=s.seats.find(x=>x.st==='free');if(seat){seat.st='occ';seat.t=Math.min(14,5+s.a.comfort/12);seat.h=(c.id*67)%360;}
+  {const parts=`${e.base} base${e.tip?` + ${e.tip} speed tip (${e.pct}%)`:''}${e.cb?` + ${e.cb} comfort`:''}`;status(`${who?who+': ':''}${c.d.n}. ${e.mult>1?`(${parts}) × ${e.mult}${c.vip?' VIP':''}`:parts} = ${e.total} coins${seat?'':' (to go)'}`,'good');}
+  rPlan();rQueue();rChips();addXP(who?Math.round((10+3*c.d.r.length)/2):10+3*c.d.r.length);save();}
+function wrong(c,who){const s=shift;rec(0);s.lost++;S.boost=Math.max(-1,S.boost-(c.vip?.35:.1));if(c.blog&&!S.bloggerDone)S.blogger=true;s.q=s.q.filter(x=>x!==c);if(sel===c.id)sel=s.q[0]?.id??null;
+  status(who?`${who} made the ${c.d.n} wrong. Refunded, and popularity dropped.`:`Wrong drink for the ${c.d.n} order. Refunded, and popularity dropped.`,'bad');rQueue();rChips();}
+function autoServe(b){const s=shift;const c=s.q.find(x=>x.id!==sel)||(s.q.length&&!cup.length?s.q[0]:null);if(!c)return;if(Math.random()<b.err)wrong(c,b.n);else complete(c,b.n);}
+function serve(){if(!shift)return status('Open for business first.','bad');if(shift.paused||!shift.q.length)return;const c=shift.q.find(x=>x.id===sel)||shift.q[0];
+  const ok=[...cup].sort().join()===[...c.d.r].sort().join();cup=[];rCup();
+  if(!ok){$('#counter').classList.remove('shake');void $('#counter').offsetWidth;$('#counter').classList.add('shake');wrong(c);return;}complete(c);}
+function endShift(){const s=shift;clearInterval(s.iv);shift=null;$('#start').textContent='Open for business';const worked=Math.min(60,60-Math.max(0,s.t))/60,wg=Math.round(wages()*worked),net=s.rev-wg;
+  S.coins=Math.max(0,S.coins-wg);S.week+=net;S.shifts++;S.best=Math.max(S.best,net);S.boost*=0.7;save();rCafe();rChips();
+  modal(`<h2 class="h2">Closing time</h2><div class="sum"><div><b>${s.served}</b><span>guests served</span></div><div><b>${fmt(s.rev)}</b><span>revenue</span></div><div><b>−${fmt(wg)}</b><span>staff wages</span></div><div><b>${fmt(net)}</b><span>net earnings for the leaderboard</span></div></div><p style="margin:0">${s.lost?`${s.lost} unhappy customer${s.lost>1?'s':''}. `:''}${s.pastries?`${s.pastries} pastries sold. `:''}Popularity is now ${starStr(popVal())}.</p>`,'<button class="primary" id="again">Open again</button><button class="ghost" id="mOk">Done</button>');
+  $('#again').onclick=()=>{closeModal();startShift();};}
+function pause(silent){if(!shift||shift.paused)return;clearInterval(shift.iv);shift.paused=true;$('#start').textContent='Resume';rQueue();rHud();if(silent){toast('Shop paused. Resume it on Open shop.');return;}
+  modal(`<h2 class="h2">Shop paused</h2><p>The clock and your guests are waiting. ${Math.ceil(shift.t)} seconds left.</p>`,`<button class="primary" id="psR">Resume</button><button class="ghost" id="psE">Close the shop now</button>`);
+  $('#psR').onclick=()=>{closeModal();show('cafe');resume();};$('#psE').onclick=()=>{closeModal();endShift();};}
+function resume(){if(!shift||!shift.paused)return;shift.paused=false;$('#start').textContent='Pause';shift.iv=setInterval(tick,100);rQueue();rHud();}
+function rHud(){const h=$('#hud');if(!shift){h.innerHTML='';return;}h.innerHTML=shift.paused?'<div>Paused</div>':`${boostOn()?'<div class="gold">2×</div>':''}<div>${fmt(shift.rev)} coins</div><div>${Math.ceil(shift.t)}s</div>`;}
+function rQueue(){const q=$('#queue');
+  if(!shift){q.innerHTML=`<div class="empty"><div><b class="disp" style="font-size:20px;color:var(--ink)">The shop is closed</b><br>Press <b>Open for business</b> for a 60-second service. Guests arrive faster as your popularity grows.</div></div>`;return;}
+  if(shift.paused){q.innerHTML='<div class="empty"><b>Paused</b>. Press Resume to carry on.</div>';return;}
+  if(!shift.q.length){q.innerHTML=`<div class="empty">${shift.seats.length&&!free()?'Every seat is taken or dirty. Clear tables so new guests can come in.':'Next guest is on the way…'}</div>`;return;}
+  const hint=level()<=6;
+  q.innerHTML=shift.q.map(c=>{const hue=(c.id*67)%360;return`<button class="cust${c.id===sel?' sel':''}${c.vip?' vip':''}" data-c="${c.id}"><svg width="34" height="40" viewBox="0 0 40 48" aria-hidden="true"><rect x="6" y="26" width="28" height="22" rx="12" fill="hsl(${hue} 55% 55%)"/><circle cx="20" cy="16" r="11" fill="hsl(${(hue*3)%40+20} 45% ${45+c.id%4*8}%)"/>${c.vip?'<path d="M11 6 l4 4 5-6 5 6 4-4 -2 8 h-14z" fill="#ffd257"/>':''}</svg><span><span class="nm">${c.d.n}</span><small style="color:${c.vip?'#b07a1c':'var(--soft)'}">${c.vip?c.vip+' · pays double':c.d.p+' coins'}</small></span>${hint?`<span class="rc">${c.d.r.map(i=>ING[i][0]).join(' + ')}</span>`:''}<span class="pat"><div id="pb${c.id}" style="width:${100*c.left/c.p}%"></div></span></button>`;}).join('');}
+function rIngs(){const l=level();$('#ings').innerHTML=Object.entries(ING).map(([k,v])=>`<button class="ing" data-i="${k}" ${v[2]>l?'disabled':''}><i style="background:${v[1]}"></i>${v[2]>l?'Lv '+v[2]:v[0]}</button>`).join('');}
+function rCup(){let g='';const h=96/6;cup.forEach((k,i)=>{const y=132-(i+1)*h,t=(y-30)/106,inset=10*(1-t);g+=`<rect x="${22+inset}" y="${y}" width="${76-inset*2}" height="${h+.5}" fill="${ING[k][1]}"/>`;});
+  $('#cup').innerHTML=`<path d="M18 30 L28 128 Q30 136 40 136 L80 136 Q90 136 92 128 L102 30 Z" fill="#fff"/>${g}<path d="M18 30 L28 128 Q30 136 40 136 L80 136 Q90 136 92 128 L102 30 Z" fill="none" stroke="#2b1a12" stroke-width="4"/><path d="M102 50 h8 a14 14 0 0 1 0 40 h-12" fill="none" stroke="#2b1a12" stroke-width="5"/><path d="M60 92 c-10-7 -14-12 -14-17 a7 7 0 0 1 14-2 a7 7 0 0 1 14 2 c0 5-4 10-14 17z" fill="#e2475b" opacity="${cup.length?0:.8}"/>`;}
+function status(t,c){const s=$('#status');s.textContent=t;s.className='status '+(c||'');}
+function rBook(){const l=level();$('#book').innerHTML=DRINKS.map(d=>d.lv<=l?`<div><b>${d.n}</b> (${d.p}): ${d.r.map(i=>ING[i][0]).join(' + ')}</div>`:`<div class="lk">${d.n}: level ${d.lv}</div>`).join('')+'<div style="grid-column:1/-1;margin-top:6px;color:var(--soft)">Earnings = base price + speed tip (20–50% while patience is green) + comfort bonus. VIPs pay double. Wrong orders are refunded.</div>';}
+
+/* ---------- build ---------- */
+let tool='table';
+function sceneSVG(){const st=S.tier+1,a=analyze(S.grid,S.golden),n=S.grid.cells.filter(Boolean).length,patio=S.grid.cells.filter(k=>k==='patio').length;
+  const W=[0,310,400,500,620][st],H=[0,110,130,140,170][st],x0=400-W/2,base=222,top=base-H-62;
+  const sk=[[],['#f5b47e','#fde2c2'],['#ee9f70','#fbdcbc'],['#e0886a','#f8d3b6'],['#cc6f66','#f6c9ae']][st];
+  let g=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient><linearGradient id="wn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeab0"/><stop offset="1" stop-color="#f0ac55"/></linearGradient><pattern id="br" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#a4553b"/><path d="M0 11.5h24M12 0v6M0 6h24M6 6v6M18 6v6" stroke="#8d4532" stroke-width="1.2"/></pattern></defs><rect width="800" height="260" fill="url(#sk)"/>`;
+  const r=rng(7);for(let i=0;i<12;i++){const bw=50+r()*60,bh=40+r()*90;g+=`<rect x="${i*70-20}" y="${base-bh}" width="${bw}" height="${bh}" fill="#e8b48e" opacity=".55"/>`;}
+  g+=`<rect y="${base}" width="800" height="40" fill="#7a4a33"/><rect y="${base}" width="800" height="4" fill="#9c6447"/>`;
+  if(st>=3)g+=`<rect x="${x0+W-70}" y="${top-40}" width="26" height="50" fill="#6e3a2a"/><circle cx="${x0+W-57}" cy="${top-52}" r="9" fill="#fff" opacity=".6"/>`;
+  g+=`<rect x="${x0}" y="${top}" width="${W}" height="${base-top}" fill="${st>=3?'url(#br)':['','#f2dcc0','#e9cfae'][st]}"/>`;
+  if(st===4)for(let i=0;i<5;i++)g+=`<rect x="${x0+30+i*(W-60)/5}" y="${top+12}" width="${(W-60)/5-18}" height="40" rx="4" fill="url(#wn)" stroke="#2b1a12" stroke-width="3"/>`;
+  const sy=st===4?top+62:top+8;g+=`<rect x="${x0+W/2-90}" y="${sy}" width="180" height="30" rx="6" fill="#2b1a12"/><text x="400" y="${sy+21}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="19" fill="${st===4?'#ffd257':'#f8f0e5'}" letter-spacing="3">AFECTO</text>`;
+  const ay=sy+38,nn=Math.round((W+20)/30),sw=(W+20)/nn;for(let i=0;i<nn;i++)g+=`<rect x="${x0-10+i*sw}" y="${ay}" width="${sw+.5}" height="24" fill="${i%2?'#f8f0e5':'#e2475b'}"/><circle cx="${x0-10+i*sw+sw/2}" cy="${ay+24}" r="${sw/2}" fill="${i%2?'#f8f0e5':'#e2475b'}"/>`;
+  const wy=ay+44,wx=x0+24,ww=W*0.62-24,dx=x0+W*0.7;
+  g+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${base-wy-10}" rx="6" fill="url(#wn)" stroke="#2b1a12" stroke-width="5"/><rect x="${dx}" y="${wy-4}" width="${W*0.2}" height="${base-wy+4}" rx="4" fill="#2b1a12"/><rect x="${dx+8}" y="${wy+6}" width="${W*0.2-16}" height="${(base-wy)*0.45}" rx="3" fill="url(#wn)"/>`;
+  crewColors().slice(0,Math.floor(ww/36)).forEach((c,b)=>{const bx=wx+20+b*34;g+=`<rect x="${bx-11}" y="${base-36}" width="22" height="24" rx="9" fill="#2b1a12"/><circle cx="${bx}" cy="${base-46}" r="9" fill="${c}"/><rect x="${bx-10}" y="${base-55}" width="20" height="5" rx="2" fill="#e2475b"/>`;});
+  g+=`<rect x="${wx}" y="${base-18}" width="${ww}" height="8" fill="#6e3a2a"/>`;
+  if(a.comfort>=40)g+=`<path d="M${wx+ww-40} ${wy+40} c-12 -9 -17 -15 -17 -21 a8.5 8.5 0 0 1 17 -3 a8.5 8.5 0 0 1 17 3 c0 6 -5 12 -17 21z" fill="none" stroke="#e2475b" stroke-width="4"/>`;
+  if(n>=6)for(let i=0;i<=9;i++)g+=`<circle cx="${x0+i*W/9}" cy="${ay+34+Math.sin(i*1.6)*4}" r="4" fill="${['#ffd257','#e2475b','#7cc6b4'][i%3]}"/>`;
+  for(let t=0;t<Math.min(10,patio);t++){const tx=60+t*68;g+=`<rect x="${tx-12}" y="${base+12}" width="24" height="4" rx="2" fill="#f8f0e5"/><rect x="${tx-1.5}" y="${base+16}" width="3" height="14" fill="#f8f0e5"/><rect x="${tx-24}" y="${base+18}" width="8" height="12" rx="2" fill="#e2475b"/><rect x="${tx+16}" y="${base+18}" width="8" height="12" rx="2" fill="#e2475b"/>`;}
+  if(S.grid.cells.includes('plant'))g+=`<rect x="${x0+W+16}" y="${base-24}" width="24" height="24" rx="4" fill="#b8774a"/><ellipse cx="${x0+W+22}" cy="${base-36}" rx="10" ry="16" fill="#3f8a5a"/><ellipse cx="${x0+W+36}" cy="${base-38}" rx="10" ry="17" fill="#2f7a4a"/>`;
+  return `<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-label="Your shop from the street">${g}</svg>`;}
+function rBuild(){const a=analyze(S.grid,S.golden),l=level(),t=TIERS[S.tier],nx=TIERS[S.tier+1];
+  $('#build').innerHTML=`<h2 class="h2">${esc(S.name)} · ${t.n}</h2>
+  <div class="tiers">${TIERS.map((x,i)=>`<div class="tierc ${i<S.tier?'done':i===S.tier?'now':''}"><b>${x.n}</b>Lv ${x.lv} · ${x.g}×${x.g} · staff ${x.staff}</div>`).join('')}</div>
+  <div class="scene">${sceneSVG()}</div>
+  ${nx?`<div class="exp"><div><b>Expand to ${nx.n} (${nx.g}×${nx.g})</b><br><span style="font-size:14px">Needs level ${nx.lv} and ${fmt(nx.fee)} coins. Unlocks: ${nx.un}. Up to ${nx.staff} staff including you.</span></div><button class="primary" id="expand" ${l<nx.lv||S.coins<nx.fee||shift?'disabled':''}>${l<nx.lv?'Level '+nx.lv+' needed':'Expand · '+fmt(nx.fee)}</button></div>`:'<div class="exp"><div><b>You run the Afecto Flagship,</b> the biggest shop in the game.</div></div>'}
+  <div class="build"><div>
+    <div class="stat"><span>Comfort <b>${a.comfort}</b></span><span>Seats <b>${a.seats}</b></span><span>Popularity <b class="stars">${starStr(popVal(a))}</b></span></div>
+    ${a.ok?'':'<div class="warn">No walking path from the door to the counter. Service will be slower.</div>'}${a.blocked.size?`<div class="warn">${a.blocked.size} seat item${a.blocked.size>1?'s have':' has'} no free tile beside ${a.blocked.size>1?'them':'it'}, so guests can't sit there.</div>`:''}
+    <div id="bplan">${planSVG(S.grid,'edit',a,[],crewColors(),S.golden)}</div>
+    <p class="note">Tap a tile to place the selected item. Green tiles are the walking path from the door (red mat) to the counter. Every seat needs a path tile beside it.</p>
+  </div><div>
+    <h3 class="disp" style="font-size:20px;margin-bottom:8px">Furniture and decor</h3>
+    <div class="pal">${Object.entries(ITEMS).map(([k,it])=>{const lock=it.t>S.tier;return`<button class="tool${tool===k?' on':''}" data-t="${k}" ${lock?'disabled':''}><b>${it.n}</b>${lock?'Needs '+TIERS[it.t].n:`${it.c} coins · +${it.cf} comfort${it.s?` · ${it.s} seat${it.s>1?'s':''}`:''}${it.x?' · '+it.x:''}`}</button>`;}).join('')}<button class="tool${tool==='remove'?' on':''}" data-t="remove"><b>Remove</b>Sell back for 50%</button></div>
+    ${S.golden?'<p class="note">Golden Espresso Machine on your counter: +15 comfort, +10% speed tips.</p>':''}
+    <p class="note">High comfort keeps guests longer, sells second items and raises tips. ${shift?'<b>Close the shop to rearrange.</b>':''}</p>
+  </div></div>`;
+  const ex=$('#expand');if(ex)ex.onclick=expand;}
+function place(i){if(shift)return toast('Close the shop before rearranging.');const g=S.grid,n=g.n;if(i<n||i===doorOf(n))return toast('That tile is the counter or the door.');
+  if(tool==='remove'){if(!g.cells[i])return;S.coins+=Math.floor(ITEMS[g.cells[i]].c/2);g.cells[i]='';}
+  else{const it=ITEMS[tool];if(g.cells[i])return toast('Remove the item there first.');if(S.coins<it.c)return toast('Not enough coins.');S.coins-=it.c;g.cells[i]=tool;}
+  save();rBuild();rChips();}
+function expand(){const nx=TIERS[S.tier+1];if(!nx||level()<nx.lv||S.coins<nx.fee||shift)return;const old=S.grid,g=mkGrid(nx.g);
+  old.cells.forEach((k,i)=>{if(!k)return;const r=Math.floor(i/old.n),c=i%old.n,j=idx(r,c,nx.g);if(j===doorOf(nx.g))S.coins+=ITEMS[k].c;else g.cells[j]=k;});
+  S.coins-=nx.fee;S.tier++;S.grid=g;save();rBuild();rChips();modal(`<h2 class="h2">Welcome to the ${nx.n}!</h2><p>Your floor is now ${nx.g}×${nx.g}. New: ${nx.un}.</p>`);}
+
+/* ---------- staff ---------- */
+function rStaff(){const l=level(),cap=TIERS[S.tier].staff,cnt=staffCount()+1;
+  $('#staff').innerHTML=`<h2 class="h2">Your team</h2><p style="margin:0">Team <b>${cnt} of ${cap}</b> at the ${TIERS[S.tier].n}, you included. Wages: <b>${wages()} coins per service</b>, taken from earnings at closing time.</p>
+  <div class="grid2"><div class="item own"><h3>You, the Solo Founder</h3><p>Takes orders, brews, serves and clears tables, one thing at a time.</p></div>
+  ${STAFF.map(r=>{const have=S.staff[r.id]||0,lock=r.lv>l,full=cnt>=cap;return`<div class="item${have?' own':''}"><h3>${r.n}${have>1?' ×'+have:''}</h3><p>${r.d}</p><p>Wage ${r.w} per service · hire fee ${r.w*12}</p><div class="row">${lock?`<button class="ghost" disabled>Unlocks at level ${r.lv}</button>`:`<button class="primary" data-h="${r.id}" ${have>=r.max||full||S.coins<r.w*12||shift?'disabled':''}>${have>=r.max?'Hired':full?'Expand to hire':'Hire · '+r.w*12}</button>${have?`<button class="ghost" data-f="${r.id}" ${shift?'disabled':''}>Let go</button>`:''}`}</div></div>`;}).join('')}</div>
+  <p class="note">The team limit grows with your shop: 1 at the Kiosk, 3 at the Corner Café, 5 at the Bistro and 8 at the Flagship.</p>`;}
+function hire(id){const r=STAFF.find(x=>x.id===id);if((S.staff[id]||0)>=r.max||staffCount()+1>=TIERS[S.tier].staff||S.coins<r.w*12||level()<r.lv||shift)return;S.coins-=r.w*12;S.staff[id]=(S.staff[id]||0)+1;save();rStaff();rChips();toast(r.n+' joined the team!');}
+function fire(id){if(shift||!S.staff[id])return;S.staff[id]--;if(!S.staff[id])delete S.staff[id];save();rStaff();}
+
+/* ---------- leaderboard ---------- */
+const tierFor=lv=>lv>=20?3:lv>=10?2:lv>=5?1:0;
+function rLeague(){rollover();const riv=rivalsFor(S.weekId,weekFrac()),me={n:S.name+' (you)',lv:level(),net:Math.round(S.week),me:1};
+  const all=[...riv,me].sort((a,b)=>b.net-a.net),rank=all.indexOf(me)+1,ms=weekStart().getTime()+7*864e5-Date.now();
+  const gap=n=>Math.max(0,all[n-1].net-me.net+1),target=rank>50?[50,'top 50']:rank>10?[10,'top 10']:rank>3?[3,'top 3']:null;
+  const tag=r=>r<=3?'<span class="tag t3">50% off</span>':r<=10?'<span class="tag t10">25% off</span>':r<=50?'<span class="tag t50">10% off</span>':'';
+  $('#league').innerHTML=`<h2 class="h2">Afecto Weekly Leaderboard</h2><p style="margin:0">Ranked by net weekly earnings: revenue minus staff wages. Resets Monday at 00:00.</p>
+  ${S.lastWeek?`<div class="box" style="background:#fff3d6"><b>Last week you finished #${S.lastWeek.rank} with ${fmt(S.lastWeek.net)} coins${S.lastWeek.rank===1?', Flagship of the Week!':'.'}</b><br><span style="font-size:14px">${S.lastWeek.v?`Your voucher: ${S.lastWeek.v}. Show code <b>${S.lastWeek.code}</b> at the Afecto counter.`:'No voucher this time. This week is a fresh start.'}</span></div>`:''}
+  <div class="sum"><div><b>#${rank}</b><span>your rank of ${all.length}</span></div><div><b>${fmt(me.net)}</b><span>your net this week</span></div><div><b>${target?fmt(gap(target[0])):'Top 3!'}</b><span>${target?'coins to reach '+target[1]:'hold on until Monday'}</span></div><div><b style="white-space:nowrap">${Math.floor(ms/864e5)}d ${Math.floor(ms%864e5/36e5)}h</b><span>until reset</span></div></div>
+  <div class="rewards"><div><span class="tag t3">#1–3</span>50% off any drink or food at Afecto</div><div><span class="tag t10">#4–10</span>25% off voucher</div><div><span class="tag t50">#11–50</span>10% off, or a free topping or upsize</div></div>
+  <div class="scroll sec"><table class="board"><thead><tr><th class="rk">#</th><th>Owner</th><th class="hide-s">Shop</th><th class="n">Net</th><th class="n hide-s">Voucher</th><th></th></tr></thead><tbody>${all.map((p,i)=>`<tr class="${p.me?'me':''}"><td class="rk">${i+1}</td><td>${esc(p.n)}</td><td class="hide-s">${TIERS[tierFor(p.lv)].n}</td><td class="n">${fmt(p.net)}</td><td class="n hide-s">${tag(i+1)}</td><td class="n">${p.me?'':`<button class="ghost" data-visit="${esc(p.n)}">Visit</button>`}</td></tr>`).join('')}</tbody></table></div>
+  <h3 class="disp sec" style="font-size:20px">Afecto receipt boosts</h3>
+  <p style="margin:4px 0 8px">Scan the QR code on a real Afecto receipt for an in-game perk. Up to 2 a day (${2-S.receiptsToday} left).${boostOn()?` <b>Double earnings on for ${Math.ceil((S.boostUntil-Date.now())/6e4)} more minutes.</b>`:''}</p>
+  <form class="row" id="rcF"><input type="text" id="rcIn" placeholder="AFC-1234" autocomplete="off" maxlength="12"><button class="primary" type="submit" ${S.receiptsToday>=2?'disabled':''}>Redeem</button></form>
+  <p class="note">Other owners are simulated for this prototype, and any new code like AFC-1234 works. The live game needs a small shared server for real rankings and one-time codes.</p>
+  <details><summary>Prototype controls (for testing)</summary><div class="row" style="margin-top:8px"><button class="ghost" id="pLv">+5 levels</button><button class="ghost" id="pCoins">+2,000 coins</button><button class="ghost" id="pWeek">Simulate Monday reset</button><button class="ghost" id="pReset">Reset all progress</button></div></details>`;
+  $('#rcF').onsubmit=e=>{e.preventDefault();const v=$('#rcIn').value.trim().toUpperCase().replace(/^AFC(?!-)/,'AFC-');if(!/^AFC-[A-Z0-9]{4,8}$/.test(v))return toast('Codes look like AFC-1234.');if(S.receipts.includes(v))return toast('That code was already used.');if(S.receiptsToday>=2)return toast('Daily limit reached.');
+    modal('<h2 class="h2">Thanks for visiting Afecto!</h2><p>Choose your perk.</p>',`<button class="primary" id="bD">2-hour double earnings</button><button class="ghost" id="bG" ${S.golden?'disabled':''}>${S.golden?'Golden machine owned':'Golden Espresso Machine'}</button>`);
+    const done=()=>{S.receipts.push(v);S.receiptsToday++;save();closeModal();rLeague();rChips();};
+    $('#bD').onclick=()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil)+2*36e5;done();toast('Double earnings for 2 hours!');};
+    $('#bG').onclick=()=>{if(S.golden)return;S.golden=true;done();toast('The Golden Espresso Machine is on your counter!');};};
+  $('#pLv').onclick=()=>{addXP(lvStart(Math.min(MAXL,level()+5))-S.xp);save();rChips();rLeague();};
+  $('#pCoins').onclick=()=>{S.coins+=2000;save();rChips();};
+  $('#pWeek').onclick=()=>{const net=S.week;S.weekId='2000-01-03';rollover();if(net>0){const rk=1+rivalsFor(weekKey(),1).filter(x=>x.net>net).length,v=voucher(rk);S.lastWeek={rank:rk,net,v,code:v?code():''};}save();rChips();rLeague();toast('Week reset: earnings back to 0, vouchers issued.');};
+  $('#pReset').onclick=()=>{modal('<h2 class="h2">Reset all progress?</h2><p>Your shop, team, level and coins go back to the start.</p>','<button class="primary" id="rsY">Reset</button><button class="ghost" id="mOk">Cancel</button>');$('#rsY').onclick=()=>{if(shift){clearInterval(shift.iv);shift=null;$('#start').textContent='Open for business';}S=fresh();rollover();save();closeModal();rAll();};};}
+function visit(name){const r=rng(hash(name+S.weekId)),p=rivalsFor(S.weekId,weekFrac()).find(x=>x.n===name);if(!p)return;const t=tierFor(p.lv),n=TIERS[t].g,g=mkGrid(n);
+  const pool=Object.keys(ITEMS).filter(k=>ITEMS[k].t<=t);for(let i=n;i<n*n;i++){if(i===doorOf(n)||i%n===Math.floor(n/2))continue;if(r()<0.4)g.cells[i]=pool[Math.floor(r()*pool.length)];}
+  const a=analyze(g,false),liked=S.likes.includes(name);
+  modal(`<h2 class="h2">${esc(name)}'s ${TIERS[t].n}</h2><p style="margin:4px 0">Comfort ${a.comfort} · ${a.seats} seats · ${fmt(p.net)} coins this week</p><div style="max-width:300px;margin:8px auto">${planSVG(g,'view',a,[],['#c98a5f','#8a5a3c'],false)}</div><p style="font-size:14px;margin:0">A Like gives you both 15 coins. Up to 5 Likes a day (${5-S.likes.length} left).</p>`,`<button class="primary" id="like" ${liked||S.likes.length>=5?'disabled':''}>${liked?'Liked':'Like'}</button><button class="ghost" id="mOk">Close</button>`);
+  $('#like').onclick=()=>{if(S.likes.includes(name)||S.likes.length>=5)return;S.likes.push(name);S.coins+=15;save();rChips();closeModal();toast(`You liked ${name}'s shop: +15 coins`);};}
+
+/* ---------- story ---------- */
+function rStory(){const l=level();
+  $('#story').innerHTML=`<h2 class="h2">Afecto: Brew &amp; Bond</h2><p style="margin:0">Affection in every cup.</p>
+  ${STORY.map((s,i)=>{const open=l>=s.lv,now=open&&(i===STORY.length-1||l<STORY[i+1].lv);return`<div class="ch${now?' now':''}${open?'':' lock'}"><small>${s.lv?`Levels ${s.lv}–${i<STORY.length-1?STORY[i+1].lv-1:MAXL}`:'Before you open'}${now?' · you are here':''}</small><h3>${s.t}</h3>${open?`<p>${s.p}</p><p><b>Goal:</b> ${s.g}</p>`:`<p>Opens at level ${s.lv}.</p>`}</div>`;}).join('')}
+  <h3 class="disp sec" style="font-size:20px">Your shop's name</h3>
+  <form class="row" id="nmF" style="margin-top:6px"><input type="text" id="nmIn" maxlength="24" value="${esc(S.name)}"><button class="ghost" type="submit">Save</button></form>`;
+  $('#nmF').onsubmit=e=>{e.preventDefault();const v=$('#nmIn').value.trim().slice(0,24);if(v){S.name=v;save();toast('Name saved');}};}
+
+/* ---------- shell ---------- */
+let cur='cafe';
+function show(v){if(v!=='cafe'&&shift&&!shift.paused)pause(true);cur=v;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));({cafe:rCafe,build:rBuild,staff:rStaff,league:rLeague,story:rStory})[v]();}
+function modal(h,btn){$('#mbox').innerHTML=h+`<div class="row" style="justify-content:center;margin-top:12px">${btn||'<button class="primary" id="mOk">Keep going</button>'}</div>`;$('#modal').classList.add('on');const ok=$('#mOk');if(ok)ok.onclick=closeModal;}
+function closeModal(){$('#modal').classList.remove('on');}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400);}
+function rAll(){rChips();rIngs();rCup();rBook();show(cur);}
+
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v);};
+$('#ings').onclick=e=>{const b=e.target.closest('.ing');if(!b||b.disabled)return;if(!shift)return status('Open for business first.','bad');if(shift.paused)return;if(cup.length>=6)return status('The cup is full.','bad');cup.push(b.dataset.i);rCup();};
+$('#queue').onclick=e=>{const b=e.target.closest('.cust');if(!b)return;sel=+b.dataset.c;rQueue();};
+$('#plan').onclick=e=>{const c=e.target.closest('[data-cell]');if(!c||!shift||shift.paused)return;const i=+c.dataset.cell;let n=0;shift.seats.forEach(x=>{if(x.i===i&&x.st==='dirty'){x.st='free';n++;}});if(n){status(`Table cleared (${n} seat${n>1?'s':''}).`,'good');rPlan();rQueue();}};
+$('#build').onclick=e=>{const t=e.target.closest('[data-t]');if(t){if(!t.disabled){tool=t.dataset.t;rBuild();}return;}const c=e.target.closest('[data-cell]');if(c)place(+c.dataset.cell);};
+$('#staff').onclick=e=>{const h=e.target.closest('[data-h]'),f=e.target.closest('[data-f]');if(h&&!h.disabled)hire(h.dataset.h);if(f&&!f.disabled)fire(f.dataset.f);};
+$('#league').onclick=e=>{const v=e.target.closest('[data-visit]');if(v)visit(v.dataset.visit);};
+$('#serve').onclick=serve;$('#trash').onclick=()=>{cup=[];rCup();};$('#start').onclick=startShift;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true);});
+setInterval(()=>{const w=S.weekId,d=S.dayId;rollover();if(w!==S.weekId||d!==S.dayId){save();if(!shift)rAll();}},60000);
+
+function start(data){let d=data&&data.v===2?data:null;if(!d){try{d=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}}
+  S=Object.assign(fresh(),d||{});rollover();save();rAll();
+  if(S.story<1){S.story=1;save();const p=STORY[0],a1=STORY[1];modal(`<h2 class="h2">${p.t}</h2><p style="text-align:left">${p.p}</p><h2 class="h2" style="margin-top:14px">${a1.t}</h2><p style="text-align:left">${a1.p}</p><p style="text-align:left"><b>Goal:</b> ${a1.g}</p>`,'<button class="primary" id="mOk">Open my shop</button>');}
+  window.claude?.hot?.snapshot?.(()=>S);}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
