@@ -8,6 +8,8 @@ export default tseslint.config(
       '**/dist/**',
       '**/node_modules/**',
       'prototype/**',
+      // Third-party Claude Code Game Studios framework files, not game code
+      '.claude/**',
       'playwright-report/**',
       'test-results/**',
     ],
