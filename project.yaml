@@ -16,6 +16,10 @@ engine:
   # The game code lives in npm workspaces (apps/*, packages/*), not src/.
   code_root: .
   test_root: .
+  version: 6.4.6
+  language: TypeScript
+  rendering: WebGL via Three.js r170
+  physics: None
 
 updates:
   # Off: the release check calls the GitHub API once a day from session start.
@@ -24,3 +28,13 @@ updates:
 modes:
   rigor: minimal
   automation: guided
+
+performance:
+  target_framerate: 60
+  draw_call_limit: 250
+
+naming:
+  classes: PascalCase
+  variables: camelCase
+  constants: SCREAMING_SNAKE
+  files: camelCase
