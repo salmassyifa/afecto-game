@@ -14,8 +14,17 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
   },
   projects: [
-    { name: 'phone-chrome', use: { ...devices['Desktop Chrome'], viewport: { width: 400, height: 844 }, hasTouch: true } },
-    { name: 'laptop-chrome', use: { ...devices['Desktop Chrome'], viewport: { width: 1100, height: 800 } } },
-    { name: 'phone-webkit', use: { ...devices['Desktop Safari'], viewport: { width: 400, height: 844 }, hasTouch: true } },
+    {
+      name: 'phone-chrome',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 400, height: 844 }, hasTouch: true },
+    },
+    {
+      name: 'laptop-chrome',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1100, height: 800 } },
+    },
+    {
+      name: 'phone-webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 400, height: 844 }, hasTouch: true },
+    },
   ],
 });

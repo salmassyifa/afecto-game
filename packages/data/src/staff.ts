@@ -13,10 +13,52 @@ export interface StaffRole {
 }
 
 export const STAFF: readonly StaffRole[] = [
-  { id: 'cashier', name: 'Cashier', unlockLevel: 5, wage: 15, max: 1, description: 'Takes orders, so customers wait longer: +15% patience.' },
-  { id: 'busser', name: 'Cleaner / Busser', unlockLevel: 5, wage: 10, max: 1, description: 'Clears a dirty table every 2 seconds so new guests can sit.' },
-  { id: 'junior', name: 'Junior Barista', unlockLevel: 10, wage: 25, max: 2, description: 'Brews an order every 9 seconds. Makes a mistake 12% of the time.' },
-  { id: 'senior', name: 'Senior Barista', unlockLevel: 10, wage: 40, max: 1, description: 'Brews an order every 5 seconds. Only 2% mistakes.' },
-  { id: 'chef', name: 'Pastry Chef', unlockLevel: 15, wage: 35, max: 1, description: 'Guests buy pastries before leaving. More with high comfort.' },
-  { id: 'manager', name: 'Floor Manager', unlockLevel: 15, wage: 45, max: 1, description: 'All staff work 25% faster, and customers get +10% patience.' },
+  {
+    id: 'cashier',
+    name: 'Cashier',
+    unlockLevel: 5,
+    wage: 15,
+    max: 1,
+    description: 'Takes orders, so customers wait longer: +15% patience.',
+  },
+  {
+    id: 'busser',
+    name: 'Cleaner / Busser',
+    unlockLevel: 5,
+    wage: 10,
+    max: 1,
+    description: 'Clears a dirty table every 2 seconds so new guests can sit.',
+  },
+  {
+    id: 'junior',
+    name: 'Junior Barista',
+    unlockLevel: 10,
+    wage: 25,
+    max: 2,
+    description: 'Brews an order every 9 seconds. Makes a mistake 12% of the time.',
+  },
+  {
+    id: 'senior',
+    name: 'Senior Barista',
+    unlockLevel: 10,
+    wage: 40,
+    max: 1,
+    description: 'Brews an order every 5 seconds. Only 2% mistakes.',
+  },
+  {
+    id: 'chef',
+    name: 'Pastry Chef',
+    unlockLevel: 15,
+    wage: 35,
+    max: 1,
+    description: 'Guests buy pastries before leaving. More with high comfort.',
+  },
+  {
+    id: 'manager',
+    name: 'Floor Manager',
+    unlockLevel: 15,
+    wage: 45,
+    max: 1,
+    description: 'All staff work 25% faster, and customers get +10% patience.',
+  },
 ];

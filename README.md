@@ -24,7 +24,7 @@ virtual Afecto, compete on a weekly leaderboard for real vouchers, and unlock bo
 
 ## Getting started
 
-Needs Node 22+ (see `.nvmrc`).
+Needs Node 22+ (the team uses 26 LTS) (see `.nvmrc`).
 
 ```bash
 npm install

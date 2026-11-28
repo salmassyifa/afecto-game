@@ -17,6 +17,15 @@ export interface AssetBuilder<Opts = Record<string, unknown>> {
 
 /** Clip names every authored character must ship (RFC §7.2). */
 export const CHARACTER_CLIPS = [
-  'Idle', 'Walk', 'Run', 'Use_POS', 'Clean_Table', 'Brew_Junior', 'Brew_Senior',
-  'Prep_Pastry', 'Sit_Idle', 'Sit_Drink', 'Sit_Work',
+  'Idle',
+  'Walk',
+  'Run',
+  'Use_POS',
+  'Clean_Table',
+  'Brew_Junior',
+  'Brew_Senior',
+  'Prep_Pastry',
+  'Sit_Idle',
+  'Sit_Drink',
+  'Sit_Work',
 ] as const;

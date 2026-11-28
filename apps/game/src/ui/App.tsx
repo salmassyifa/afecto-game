@@ -40,7 +40,9 @@ export function App() {
         <span class="pill">{TIERS[state.tier]?.name}</span>
         <span class="pill">🪙 {state.coins}</span>
       </div>
-      {!signedIn && <WelcomeCard onDevSkip={import.meta.env.DEV ? () => setSignedIn(true) : undefined} />}
+      {!signedIn && (
+        <WelcomeCard onDevSkip={import.meta.env.DEV ? () => setSignedIn(true) : undefined} />
+      )}
     </>
   );
 }

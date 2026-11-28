@@ -3,8 +3,7 @@
 
 const VOUCHER_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L
 
-export const normaliseCode = (raw: string): string =>
-  raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+export const normaliseCode = (raw: string): string => raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 export const looksLikeVoucher = (code: string): boolean =>
   code.length === 8 && [...code].every((c) => VOUCHER_ALPHABET.includes(c));

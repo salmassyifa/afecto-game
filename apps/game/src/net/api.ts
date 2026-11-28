@@ -23,7 +23,11 @@ export interface Api {
   getSave(): Promise<{ version: number; state: GameState } | null>;
   putSave(version: number, state: GameState): Promise<{ version: number }>;
   startShift(): Promise<ShiftStart>;
-  endShift(shiftId: string, log: InputLogEntry[], claimedNet: number): Promise<{ verifiedNet: number }>;
+  endShift(
+    shiftId: string,
+    log: InputLogEntry[],
+    claimedNet: number,
+  ): Promise<{ verifiedNet: number }>;
   leaderboard(week?: string): Promise<{ top: LeaderboardRow[]; me: LeaderboardRow | null }>;
   claimReceipt(code: string, perk: 'double' | 'golden'): Promise<void>;
 }
@@ -41,13 +45,18 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export const api: Api = {
   usernameAvailable: (u) =>
-    call<{ available: boolean }>(`/username/available?u=${encodeURIComponent(u)}`).then((r) => r.available),
-  claimUsername: (u) => call('/username', { method: 'POST', body: JSON.stringify({ username: u }) }),
+    call<{ available: boolean }>(`/username/available?u=${encodeURIComponent(u)}`).then(
+      (r) => r.available,
+    ),
+  claimUsername: (u) =>
+    call('/username', { method: 'POST', body: JSON.stringify({ username: u }) }),
   getSave: () => call('/save'),
-  putSave: (version, state) => call('/save', { method: 'PUT', body: JSON.stringify({ version, state }) }),
+  putSave: (version, state) =>
+    call('/save', { method: 'PUT', body: JSON.stringify({ version, state }) }),
   startShift: () => call('/shift/start', { method: 'POST' }),
   endShift: (shiftId, log, claimedNet) =>
     call('/shift/end', { method: 'POST', body: JSON.stringify({ shiftId, log, claimedNet }) }),
   leaderboard: (week) => call(`/leaderboard${week ? `?week=${encodeURIComponent(week)}` : ''}`),
-  claimReceipt: (code, perk) => call('/receipt/claim', { method: 'POST', body: JSON.stringify({ code, perk }) }),
+  claimReceipt: (code, perk) =>
+    call('/receipt/claim', { method: 'POST', body: JSON.stringify({ code, perk }) }),
 };

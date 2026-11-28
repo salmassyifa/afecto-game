@@ -19,7 +19,17 @@ export const DRINKS: readonly Drink[] = [
   { name: 'Cappuccino', recipe: ['shot', 'foam', 'foam'], unlockLevel: 8, price: 45 },
   { name: 'Mocha', recipe: ['shot', 'choc', 'milk', 'foam'], unlockLevel: 12, price: 55 },
   { name: 'Flat White', recipe: ['shot', 'shot', 'milk'], unlockLevel: 14, price: 50 },
-  { name: 'Afecto House Special', recipe: ['shot', 'shot', 'caramel', 'milk', 'foam'], unlockLevel: 18, price: 70 },
-  { name: 'Iced Caramel Latte', recipe: ['ice', 'shot', 'caramel', 'milk'], unlockLevel: 22, price: 60 },
+  {
+    name: 'Afecto House Special',
+    recipe: ['shot', 'shot', 'caramel', 'milk', 'foam'],
+    unlockLevel: 18,
+    price: 70,
+  },
+  {
+    name: 'Iced Caramel Latte',
+    recipe: ['ice', 'shot', 'caramel', 'milk'],
+    unlockLevel: 22,
+    price: 60,
+  },
   { name: 'Honey Latte', recipe: ['shot', 'honey', 'milk', 'foam'], unlockLevel: 25, price: 60 },
 ];

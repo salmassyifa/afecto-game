@@ -5,7 +5,9 @@ describe('data tables', () => {
   it('every drink uses ingredients unlocked at or before the drink', () => {
     for (const d of DRINKS) {
       for (const ing of d.recipe) {
-        expect(INGREDIENTS[ing].unlockLevel, `${d.name} uses ${ing}`).toBeLessThanOrEqual(d.unlockLevel);
+        expect(INGREDIENTS[ing].unlockLevel, `${d.name} uses ${ing}`).toBeLessThanOrEqual(
+          d.unlockLevel,
+        );
       }
     }
   });

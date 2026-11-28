@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Pure, deterministic game rules. No DOM, no Three.js: this code also runs on the server to replay shifts.",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "types": "./src/index.ts",
   "dependencies": {
     "@afecto/data": "*"

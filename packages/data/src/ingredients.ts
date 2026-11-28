@@ -1,6 +1,7 @@
 // Ported from prototype/index.html (const ING). Values must match the Final GDD §4.2.
 
-export type IngredientId = 'shot' | 'water' | 'milk' | 'foam' | 'ice' | 'choc' | 'caramel' | 'honey';
+export type IngredientId =
+  'shot' | 'water' | 'milk' | 'foam' | 'ice' | 'choc' | 'caramel' | 'honey';
 
 export interface Ingredient {
   id: IngredientId;
