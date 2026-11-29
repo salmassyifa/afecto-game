@@ -1,0 +1,17 @@
+Reviewed-Content-Hash: apps/game/src/world/World.ts 2fb6952aa3b17ba0f5de9aa9ddbbe19524398402
+Reviewed-Content-Hash: apps/game/src/world/actors.ts aeb1c99ab4e1c712709a410bbc41277d4d000571
+Reviewed-Content-Hash: apps/game/src/world/archetypes.ts c1ae56d670758666ec2cd1aed325aca1da1df232
+Reviewed-Content-Hash: apps/game/src/world/bubbles.ts d87fe62e5452b5ca459dae983f46db5b9e3e1826
+Reviewed-Content-Hash: apps/game/src/world/cameraFit.ts 099fec64284383ed5cd49049f2fa1d82e5812b24
+Reviewed-Content-Hash: apps/game/src/world/config.ts fb2b0e1106b586a359187590dd9a09bf25ade66a
+Reviewed-Content-Hash: apps/game/src/world/materials.ts 0cbc93f478ed0e7831253659c28d007fcc235319
+Reviewed-Content-Hash: apps/game/src/world/pathing.ts 4eeeab3dc0dc4d27d6a45f041386b2d93faf2c81
+Reviewed-Content-Hash: apps/game/src/world/room.ts b03d1a29448d38b67b55629eda30334371c4a188
+Reviewed-Content-Hash: apps/game/src/assets/procedural/character.ts 3c0c4bb586ee8e6a7c6fb39c227be805f6b5f73f
+Reviewed-Content-Hash: apps/game/src/assets/procedural/city.ts 35a921b0e8a310aa08d09d565a5781855a5afd4a
+Reviewed-Content-Hash: apps/game/src/assets/procedural/furniture.ts 09996ca259dc569502e36832e69f3ba062c11d26
+Reviewed-Content-Hash: apps/game/src/assets/procedural/props.ts aaef3d3e4012abd8704a6ad3691e3bd1eea7a9a6
+Reviewed-Content-Hash: apps/game/src/ui/App.tsx 5f7e40ecca11c8156c1c93021270bcfcc8f5048e
+Reviewed-Content-Hash: apps/game/src/ui/FloorPlan.tsx 77be08da64821b914959cbfcda2570c264ca4d07
+Reviewed-Content-Hash: apps/game/src/ui/styles.css 9aa31db5a7a288820c2a8820d669f9e7a3b4f5e6
+Reviewed-Content-Hash: apps/game/src/vite-env.d.ts 9390e3f2ec4098da6f654d726d1e23418e080452
