@@ -4,6 +4,7 @@ import {
   brewShownRecipe,
   openDock,
   openShop,
+  pressTimer,
   shift,
   state,
   tapTile,
@@ -107,7 +108,7 @@ test.describe('pause and close', () => {
     await boot(page);
     await openShop(page);
 
-    await page.locator('#hTimer').click();
+    await pressTimer(page);
     await expect(page.locator('#mbox')).toContainText('Shop paused');
     expect((await shift(page))!.paused).toBe(true);
     const frozen = (await shift(page))!.t;
@@ -144,7 +145,7 @@ test.describe('pause and close', () => {
     const rev = (await shift(page))!.rev;
     expect(rev).toBeGreaterThan(0);
 
-    await page.locator('#hTimer').click();
+    await pressTimer(page);
     await page.locator('#psE').click();
 
     const card = page.locator('#mbox');
@@ -160,15 +161,18 @@ test.describe('pause and close', () => {
   });
 
   test('9. a shift closes by itself after 60 seconds', async ({ page }) => {
-    test.slow();
+    // 600 software-WebGL frames take well over 90 s on a 2-core CI runner with two workers.
+    test.setTimeout(240_000);
     await page.clock.install();
     await boot(page);
     await page.locator('#pOpen').click();
     // Step the fake clock one 100 ms game tick at a time: fastForward fires each due timer
     // once, so the shift's interval ticks 600 times while the 3D scene renders only once per
     // step. runFor would render every 16 ms frame, which is too slow on software WebGL.
-    for (let step = 0; step < 700 && (await shift(page)) !== null; step++) {
+    // The shift is read every 10 steps to keep page round-trips down.
+    for (let step = 0; step < 700; step++) {
       await page.clock.fastForward(100);
+      if (step % 10 === 9 && (await shift(page)) === null) break;
     }
 
     await expect(page.locator('#mbox')).toContainText('Closing time');

@@ -96,6 +96,17 @@ export async function tapTile(page: Page, cell: number): Promise<void> {
   }
 }
 
+/**
+ * Press the HUD timer pill (pause during a shift). The prototype rebuilds `#hLive` on every game
+ * tick, so on a slow runner Playwright's click keeps finding a detached button. The pill's
+ * handler is delegated on `#hLive`, so clicking the current button inside the page is the same
+ * press, done in one step.
+ */
+export async function pressTimer(page: Page): Promise<void> {
+  await expect(page.locator('#hTimer')).toBeVisible();
+  await page.evaluate(() => document.getElementById('hTimer')?.click());
+}
+
 /** Open a dock sheet: build, decor, team (Upgrades) or rewards. */
 export async function openDock(
   page: Page,
