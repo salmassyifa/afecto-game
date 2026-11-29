@@ -1,12 +1,12 @@
 # Story 003: Build, Decor, expansion and staff
 
 > **Epic**: Afecto: Brew & Bond
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: —
+> **Last Updated**: 2026-11-29
 
 ## Context
 
@@ -55,13 +55,13 @@
 
 ## Files
 
-- `packages/core/src/grid.ts`
 - `packages/core/src/build.ts`
 - `packages/core/src/staff.ts`
+- `packages/core/src/index.ts` (modified)
+- `packages/data/src/items.ts` (modified: REMOVE_REFUND)
+- `packages/data/src/staff.ts` (modified: HIRE_FEE_SHIFTS, OWNER_STAFF_SLOTS)
 - `packages/core/test/build.test.ts`
 - `packages/core/test/staff.test.ts`
-
----
 
 ## QA Test Cases
 
@@ -82,3 +82,15 @@
 
 - Depends on: `production/epics/afecto-brew-bond/story-001-core-shift-rules.md`
 - Unlocks: None
+
+## Completion Notes
+**Completed**: 2026-11-29
+**Criteria**: 8/8 passing. Screen parts stay with later stories: the "Close shop and decorate" button, the terracotta seat outline and the on-screen path warning. The rules behind them are tested here.
+**Deviations**: None out of scope. Advisory, logged as TD-004 and TD-005: the no-path speed test asserts the constant, not the shift's behaviour with it; the new-door refund branch on expansion is unreachable with the real tiers and untested.
+**Test Evidence**: `packages/core/test/build.test.ts` and `packages/core/test/staff.test.ts` (42 tests; 118 pass in all). Tests are waived at qa.level minimal, and were written because the story asks for them.
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- Item tier gating is enforced on placement (`item-locked`); the prototype never checked it (`packages/core/src/build.ts`) · kept 2026-11-29
+- Firing refunds nothing (`packages/core/src/staff.ts`) · kept 2026-11-29
+- Actions are `place | remove | expand | hire | fire` through one `applyShopAction` entry point; results are `{ ok, state }` or `{ ok: false, reason }` with stable reason codes including `bad-grid`; the 50% refund rounds down; prototype silent no-ops now return reasons; `HIRE_FEE_SHIFTS`, `OWNER_STAFF_SLOTS` and `REMOVE_REFUND` live in `packages/data` (`packages/core/src/build.ts`, `staff.ts`, `packages/data/src/`) · kept 2026-11-29

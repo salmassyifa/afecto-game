@@ -42,10 +42,10 @@ Guests arrive faster as popularity grows and lose patience while you brew; slow 
 
 ## Features
 <!-- Production launch scope (PRD v1.0). [x] means built in the production apps, not in the prototype. -->
-- [ ] Core shift: brew, serve, seat, clear, close, with the GDD formulas in `packages/core`
+- [x] Core shift: brew, serve, seat, clear, close, with the GDD formulas in `packages/core`
 - [x] 3D shop world ported from the prototype (Three.js r170)
-- [ ] Build, Decor, expansion and staff (GDD §4.3–4.5)
-- [ ] Levels, XP, story chapters and popularity (GDD §2, §4.1, §4.8)
+- [x] Build, Decor, expansion and staff (GDD §4.3–4.5)
+- [x] Levels, XP, story chapters and popularity (GDD §2, §4.1, §4.8)
 - [ ] Google sign-in, unique username, cloud saves (PRD, RFC §4.4)
 - [ ] Server-checked shifts and the real weekly leaderboard (RFC §5)
 - [ ] Vouchers, staff redemption page and receipt codes (RFC §6)

@@ -26,7 +26,7 @@ import {
   type Earnings,
 } from './earnings';
 import { analyzeLayout, type Layout } from './layout';
-import { levelInfo } from './levels';
+import { levelInfo, levelUpBetween } from './levels';
 import { clampBoost, popularity, recordOutcome } from './popularity';
 import { createRng, pick, randRange, type Rng } from './rng';
 import type { GameState } from './state';
@@ -420,6 +420,7 @@ export function applyShiftResult(state: GameState, r: ShiftResult): GameState {
     shifts: state.shifts + 1,
     best: Math.max(state.best, r.net),
     xp: state.xp + r.xp,
+    story: levelUpBetween(state.xp, state.xp + r.xp, state.bloggerDone)?.chapter ?? state.story,
     sat: [...r.sat],
     boost: r.boost * SHIFT.boost.shiftDecay,
     blogger: r.blogger,

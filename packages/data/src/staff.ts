@@ -62,3 +62,9 @@ export const STAFF: readonly StaffRole[] = [
     description: 'All staff work 25% faster, and customers get +10% patience.',
   },
 ];
+
+/** GDD §4.5: the hire fee is the role's wage times this many shifts. */
+export const HIRE_FEE_SHIFTS = 12;
+
+/** GDD §4.3: the staff cap counts the owner, who is always on duty. */
+export const OWNER_STAFF_SLOTS = 1;

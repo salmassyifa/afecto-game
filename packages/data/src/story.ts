@@ -37,3 +37,6 @@ export const STORY: readonly StoryChapter[] = [
 
 export const VIPS = ['Coffee Critic', 'Influencer', 'Food Blogger'] as const;
 export type VipKind = (typeof VIPS)[number];
+
+/** GDD §2: the shop name can be at most this many characters. */
+export const SHOP_NAME_MAX_LENGTH = 24;
