@@ -111,6 +111,64 @@ h3 {
   color: var(--soft);
   font-size: 14px;
 }
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn.danger {
+  background: var(--coral);
+}
+[hidden] {
+  display: none !important;
+}
+.gsi-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--tap);
+}
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+.field input {
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 14px;
+  background: var(--ivory);
+  color: var(--ink);
+  font:
+    600 16px 'Plus Jakarta Sans',
+    sans-serif;
+}
+.field input:focus-visible {
+  outline: 3px solid var(--denim);
+  outline-offset: 2px;
+}
+.msg {
+  min-height: 1.4em;
+  font-size: 14px;
+  font-weight: 600;
+}
+.msg.ok {
+  color: var(--sage);
+}
+.msg.bad {
+  color: var(--coral);
+}
+.pill.gear {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+.pill.gear:focus-visible {
+  outline: 3px solid var(--denim);
+  outline-offset: 2px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

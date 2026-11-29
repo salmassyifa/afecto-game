@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../node_modules/.tsc/supabase",
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["functions/_shared"],
+  "references": [{ "path": "../packages/core" }, { "path": "../packages/data" }]
+}

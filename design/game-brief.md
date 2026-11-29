@@ -46,7 +46,7 @@ Guests arrive faster as popularity grows and lose patience while you brew; slow 
 - [x] 3D shop world ported from the prototype (Three.js r170)
 - [x] Build, Decor, expansion and staff (GDD §4.3–4.5)
 - [x] Levels, XP, story chapters and popularity (GDD §2, §4.1, §4.8)
-- [ ] Google sign-in, unique username, cloud saves (PRD, RFC §4.4)
+- [x] Google sign-in, unique username, cloud saves (PRD, RFC §4.4)
 - [ ] Server-checked shifts and the real weekly leaderboard (RFC §5)
 - [ ] Vouchers, staff redemption page and receipt codes (RFC §6)
 
