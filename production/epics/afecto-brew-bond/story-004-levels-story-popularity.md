@@ -1,12 +1,12 @@
 # Story 004: Levels, XP, story chapters and popularity
 
 > **Epic**: Afecto: Brew & Bond
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: —
+> **Last Updated**: 2026-11-29
 
 ## Context
 
@@ -53,12 +53,11 @@
 
 ## Files
 
-- `packages/core/src/levels.ts`
-- `packages/core/src/popularity.ts`
-- `packages/core/test/levels.test.ts`
+- `packages/core/src/levels.ts` (modified: unlocksBetween, levelUpBetween, applyXp, storyChapters, normalizeShopName)
+- `packages/core/src/shift.ts` (modified: applyShiftResult records the chapter crossed)
+- `packages/data/src/story.ts` (modified: SHOP_NAME_MAX_LENGTH)
+- `packages/core/test/levels.test.ts` (modified)
 - `packages/core/test/popularity.test.ts`
-
----
 
 ## QA Test Cases
 
@@ -79,3 +78,15 @@
 
 - Depends on: `production/epics/afecto-brew-bond/story-001-core-shift-rules.md`
 - Unlocks: None
+
+## Completion Notes
+**Completed**: 2026-11-29
+**Criteria**: 6/6 passing. Drawing the level-up card and the Story sheet is UI and belongs to a later story; the rules behind them are tested here.
+**Deviations**: None out of scope. Advisory, logged as TD-006 and TD-007: `MAX_LEVEL` lives in `levels.ts` instead of `packages/data`; the Food Blogger level-6 logic exists in both `shift.ts` and `applyXp`, with no comment explaining why.
+**Test Evidence**: `packages/core/test/levels.test.ts` and `packages/core/test/popularity.test.ts` (150 tests pass in all). Tests are waived at qa.level minimal, and were written because the story asks for them.
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- `applyShiftResult` records the chapter a shift crosses in `state.story`, restoring a prototype behaviour story 001 dropped (`packages/core/src/shift.ts`) · kept 2026-11-29
+- Shop names are trimmed and cut to 24 code points; a blank name keeps the old one (`normalizeShopName`, `packages/core/src/levels.ts`; `SHOP_NAME_MAX_LENGTH` in `packages/data/src/story.ts`) · kept 2026-11-29
+- A level-up returns `{ from, to, unlocked: { drinks, staff, tiers }, chapter, blogger }` and `applyXp` returns `{ state, levelUp }`; unlock lists come from the data package and never list the starting tier; the last chapter wins when several are crossed and the prologue is never a level-up card; `storyChapters` returns locked chapters' text (`packages/core/src/levels.ts`) · kept 2026-11-29
