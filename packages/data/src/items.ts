@@ -109,3 +109,6 @@ export const ITEMS: Record<ItemId, Item> = {
     swatch: '#2C1E16',
   },
 };
+
+/** GDD §4.4: removing an item refunds this share of its cost, rounded down. */
+export const REMOVE_REFUND = 0.5;
