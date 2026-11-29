@@ -226,7 +226,7 @@ Scan the QR on a real Afecto receipt to enter a code (AFC-XXXX), up to 2 a day. 
 
 * **Ink outlines** on every character, furniture piece, cup and wall edge: inverted-hull back-face mesh in `#3E2723`, sized to a constant ~4 cm world thickness per axis (keeps outlines even on long and thin parts).
 * **3-step toon ramp** (soft warm shadow, midtone, warm highlight) plus a **rim light** on upward-facing edges (hair, shoulders, tabletops).
-* Lights: 1 ambient `#FFF6EA` at 0.72, 1 directional `#FFFDF8` at 0.78, soft PCF shadows, 1024×1024 shadow map.
+* Lights: 1 ambient `#FFF6EA` at 0.72, 1 directional `#FFFDF8` at 0.78, soft PCF shadows, 1024×1024 shadow map. These are the prototype's display-space values (r128, no colour management). The production build (Three.js r170) runs with colour management on (sRGB output, linear lighting). There, the same look uses ambient 0.485 (0.72^2.2) and toon ramp steps 0, 80, 168 (the prototype used 0, 48, 92). Sun stays at 0.78. Intensities are scaled by π for r155+ physical light units (`apps/game/src/world/config.ts`).
 * **Contact shadows** (baked-AO style): soft radial decals under every character, table, plant, pastry case and along the counter.
 * Glass (pastry case, windows) uses flat semi-transparent materials at 0.6–0.65 opacity.
 

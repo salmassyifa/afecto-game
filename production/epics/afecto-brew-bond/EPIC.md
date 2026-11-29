@@ -29,7 +29,7 @@ Testing: `qa.level` is minimal, but RFC §9.2–9.3 still requires unit tests fo
 | # | Story | Type | Status | ADR |
 |---|-------|------|--------|-----|
 | 001 | Core shift rules in packages/core | Logic | Ready | N/A (minimal) |
-| 002 | 3D shop world on Three.js r170 | Visual/Feel | Ready | N/A (minimal) |
+| 002 | 3D shop world on Three.js r170 | Visual/Feel | Complete | N/A (minimal) |
 | 003 | Build, Decor, expansion and staff | Logic | Ready | N/A (minimal) |
 | 004 | Levels, XP, story chapters and popularity | Logic | Ready | N/A (minimal) |
 | 005 | Google sign-in, username and cloud saves | Integration | Ready | N/A (minimal) |

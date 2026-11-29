@@ -1,12 +1,12 @@
 # Story 002: 3D shop world on Three.js r170
 
 > **Epic**: Afecto: Brew & Bond
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: —
+> **Last Updated**: 2026-11-29
 
 ## Context
 
@@ -54,11 +54,23 @@
 
 ## Files
 
-- `apps/game/src/world/World.ts`
-- `apps/game/src/world/` (materials, characters, furniture, city, bubbles)
-- `apps/game/src/assets/`
-
----
+- `apps/game/src/world/World.ts` (modified)
+- `apps/game/src/world/actors.ts`
+- `apps/game/src/world/archetypes.ts`
+- `apps/game/src/world/bubbles.ts`
+- `apps/game/src/world/cameraFit.ts`
+- `apps/game/src/world/config.ts`
+- `apps/game/src/world/materials.ts`
+- `apps/game/src/world/pathing.ts`
+- `apps/game/src/world/room.ts`
+- `apps/game/src/assets/procedural/character.ts`
+- `apps/game/src/assets/procedural/city.ts`
+- `apps/game/src/assets/procedural/furniture.ts`
+- `apps/game/src/assets/procedural/props.ts`
+- `apps/game/src/ui/App.tsx` (modified)
+- `apps/game/src/ui/FloorPlan.tsx`
+- `apps/game/src/ui/styles.css` (modified)
+- `apps/game/src/vite-env.d.ts` (modified)
 
 ## QA Test Cases
 
@@ -79,3 +91,20 @@
 
 - Depends on: `production/epics/afecto-brew-bond/story-001-core-shift-rules.md`
 - Unlocks: None
+
+## Completion Notes
+**Completed**: 2026-11-29
+**Criteria**: 7/7 passing (none deferred)
+**Deviations**: Out of scope but needed: `apps/game/src/ui/App.tsx`, `FloorPlan.tsx`, `styles.css`, `apps/game/src/vite-env.d.ts`; GDD §6.3 lights line edited for the r170 linear values. Advisory, logged as TD-001 to TD-003: bubble overlap on phone, engine-check leftovers, stress-case triangles.
+**Test Evidence**: `production/qa/evidence/shop-world-r170-evidence.md` and `production/qa/evidence/story-002-shop-world-r170/`; tests waived at qa.level minimal
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- Proper colour management with ambient 0.485 and toon ramp 0, 80, 168 (`apps/game/src/world/config.ts`), recorded in GDD §6.3 · kept 2026-11-29
+- Lower character detail and hands without an outline (`CHARACTER_DETAIL`, `apps/game/src/world/config.ts`) · kept 2026-11-29
+- `rebuild(state?)`, public `onCell`/`onGuest`/`patienceOf` (`apps/game/src/world/World.ts`) · kept 2026-11-29
+- Animation phase from `createRng` seed 20261129 (`World.ts`) · kept 2026-11-29
+- `VITE_TEST_BUILD=true` test-build flag (`apps/game/src/ui/App.tsx`) · kept 2026-11-29
+- 2D fallback as Preact SVG (`apps/game/src/ui/FloorPlan.tsx`) · kept 2026-11-29
+- Bubble and pop-up words copied from the prototype and kept in code (`apps/game/src/world/bubbles.ts`) · kept 2026-11-29
+- Art hex colours stay in the asset builders (`apps/game/src/assets/procedural/`) · kept 2026-11-29

@@ -120,3 +120,114 @@ h3 {
     transition: none !important;
   }
 }
+
+/* In-world bubbles over the canvas, Final GDD §6.6 */
+.bubs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bub {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ivory);
+  border: var(--bw) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 4px 9px 5px 6px;
+  font-weight: 800;
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  will-change: transform;
+}
+.bub b {
+  display: block;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.bub small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--soft);
+  font-weight: 800;
+}
+.bub.vip {
+  border-color: #a9761d;
+}
+.bub.vip small {
+  color: #8a5a14;
+}
+.bub.sel {
+  background: #fff3d6;
+  border-color: var(--terra);
+  box-shadow: 0 3px 0 var(--terra);
+  z-index: 2;
+}
+.bub .ring {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.bub .ring > svg:last-child {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.bub.mood {
+  cursor: default;
+  font-size: 13px;
+  padding: 4px 10px;
+}
+.bub.bad {
+  color: var(--terra);
+}
+.bub.crewt {
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--ivory);
+  border-color: var(--ink);
+  box-shadow: none;
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  border-width: 2px;
+  opacity: 0.92;
+}
+.bub.crewt.me {
+  background: var(--terra);
+}
+.bub.crewt.busy {
+  background: var(--gold);
+  color: var(--ink);
+}
+.bub.clr {
+  background: #fff3d6;
+  font-size: 12px;
+  padding: 3px 9px 4px 6px;
+  border-color: var(--terra);
+  box-shadow: 0 3px 0 var(--terra);
+}
+
+/* 2D floor plan shown when WebGL is unavailable, Final GDD §9.1 */
+.plan2d {
+  position: absolute;
+  inset: 120px 16px 8px;
+  display: grid;
+  place-items: center;
+}
+.plan2d svg {
+  max-height: 100%;
+  max-width: 100%;
+  border: var(--bw) solid var(--ink);
+  border-radius: 12px;
+  background: #fbf3e6;
+}

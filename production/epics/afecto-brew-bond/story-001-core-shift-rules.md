@@ -1,12 +1,12 @@
 # Story 001: Core shift rules in packages/core
 
 > **Epic**: Afecto: Brew & Bond
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Logic
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: —
+> **Last Updated**: 2026-11-29
 
 ## Context
 
