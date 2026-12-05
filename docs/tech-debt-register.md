@@ -1,7 +1,7 @@
 ## Technical Debt Register
 
 Last updated: 2026-11-29
-Total items: 7 | Estimated total effort: S + S + M + S + S + S + S
+Total items: 11 | Estimated total effort: S + S + M + S + S + S + S + M + S + M + S
 
 | ID | Category | Description | Files | Effort | Impact | Priority | Status | Added | Sprint |
 |----|----------|-------------|-------|--------|--------|----------|--------|-------|--------|
@@ -12,3 +12,7 @@ Total items: 7 | Estimated total effort: S + S + M + S + S + S + S
 | TD-005 | Test | The new-door refund on expansion (GDD §4.3) is unreachable with the real tiers (4→6→8→12), so it has no test; it needs an injected tier table to exercise — from production/epics/afecto-brew-bond/story-003-build-decor-expand-staff.md | packages/core/src/build.ts, packages/core/test/build.test.ts | S | Low | — | Open | 2026-11-29 | Backlog |
 | TD-006 | Code Quality | MAX_LEVEL = 30 is a constant in levels.ts, not in packages/data with the other GDD values (from story 001's port) — from production/epics/afecto-brew-bond/story-004-levels-story-popularity.md | packages/core/src/levels.ts, packages/data/src | S | Low | — | Open | 2026-11-29 | Backlog |
 | TD-007 | Code Quality | The Food Blogger level-6 guarantee exists twice: on live Shift fields in shift.ts and on a save in applyXp/levelUpBetween in levels.ts; nothing in the code says why `applyShiftResult` ignores the level-6 result, so the two can drift — from production/epics/afecto-brew-bond/story-004-levels-story-popularity.md | packages/core/src/shift.ts, packages/core/src/levels.ts | S | Low | — | Open | 2026-11-29 | Backlog |
+| TD-008 | Test | Migration 0002, the Deno `api` function and the Supabase adapter have never been executed (no Supabase CLI or Docker), and the Supabase identity columns they read are unchecked on a real project; a SQL-capable test database (e.g. PGlite) or a scratch project would verify the three deferred criteria — from production/epics/afecto-brew-bond/story-005-google-sign-in-username-saves.md | supabase/migrations/0002_auth_rls_username.sql, supabase/functions/api | M | High | — | Open | 2026-11-29 | Backlog |
+| TD-009 | Code Quality | `/username/available` and the username claim have no rate limit, so a signed-in Google user can enumerate taken names, and unauthenticated floods still reach the auth server — from production/epics/afecto-brew-bond/story-005-google-sign-in-username-saves.md | supabase/functions/_shared/handlers.ts, supabase/functions/api/supabaseAdapters.ts | S | Med | — | Open | 2026-11-29 | Backlog |
+| TD-010 | Architecture | Importing the full `@afecto/core` under Deno is unsolved (core uses extensionless relative imports); story 005 copies only the username rules into `_shared/username.ts`; story 006's server-side shift replay needs a bundling step or `.ts` extensions in core — from production/epics/afecto-brew-bond/story-005-google-sign-in-username-saves.md | supabase/functions/_shared/username.ts, packages/core/src | M | High | — | Open | 2026-11-29 | Backlog |
+| TD-011 | Documentation | Player-facing wording for sign-in, username and save conflicts sits in code (`usernameMessages.ts`, the UI components), not a localization file — from production/epics/afecto-brew-bond/story-005-google-sign-in-username-saves.md | apps/game/src/ui | S | Low | — | Open | 2026-11-29 | Backlog |

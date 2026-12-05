@@ -1,12 +1,12 @@
 # Story 005: Google sign-in, username and cloud saves
 
 > **Epic**: Afecto: Brew & Bond
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: —
+> **Last Updated**: 2026-11-29
 
 ## Context
 
@@ -55,14 +55,47 @@
 
 ## Files
 
-- `apps/game/src/net/auth.ts`
+- `apps/game/package.json`
 - `apps/game/src/net/api.ts`
+- `apps/game/src/net/auth.ts`
+- `apps/game/src/net/google.ts`
+- `apps/game/src/net/localCache.test.ts`
+- `apps/game/src/net/localCache.ts`
+- `apps/game/src/net/saveQueue.test.ts`
+- `apps/game/src/net/saveQueue.ts`
+- `apps/game/src/net/saveSync.test.ts`
+- `apps/game/src/net/saveSync.ts`
+- `apps/game/src/ui/App.tsx`
+- `apps/game/src/ui/ConflictChoice.tsx`
+- `apps/game/src/ui/ImportOffer.tsx`
+- `apps/game/src/ui/SettingsSheet.tsx`
+- `apps/game/src/ui/UsernameStep.tsx`
 - `apps/game/src/ui/WelcomeCard.tsx`
-- `supabase/migrations/`
-- `supabase/functions/`
+- `apps/game/src/ui/styles.css`
+- `apps/game/src/ui/usernameMessages.test.ts`
+- `apps/game/src/ui/usernameMessages.ts`
+- `apps/game/src/vite-env.d.ts`
 - `e2e/sign-in.spec.ts`
-
----
+- `package-lock.json`
+- `playwright.config.ts`
+- `supabase/README.md`
+- `supabase/config.toml`
+- `supabase/functions/_shared/api.test.ts`
+- `supabase/functions/_shared/core.ts`
+- `supabase/functions/_shared/handlers.ts`
+- `supabase/functions/_shared/migrations.test.ts`
+- `supabase/functions/_shared/router.ts`
+- `supabase/functions/_shared/testkit.ts`
+- `supabase/functions/_shared/types.ts`
+- `supabase/functions/_shared/username.ts`
+- `supabase/functions/_shared/validate.ts`
+- `supabase/functions/api/deno.json`
+- `supabase/functions/api/index.ts`
+- `supabase/functions/api/supabaseAdapters.ts`
+- `supabase/migrations/0002_auth_rls_username.sql`
+- `supabase/tsconfig.json`
+- `tsconfig.json`
+- `vitest.config.ts`
 
 ## QA Test Cases
 
@@ -83,3 +116,15 @@
 
 - Depends on: None (can start alongside the M1 stories once the backend is approved)
 - Unlocks: `production/epics/afecto-brew-bond/story-006-server-shifts-leaderboard.md`, `production/epics/afecto-brew-bond/story-007-vouchers-redemption-receipts.md`
+
+## Completion Notes
+**Completed**: 2026-11-29
+**Criteria**: 5/8 passing, 3 deferred (requires a playtest session against a real Supabase project and Google OAuth client): the Google ID token check and `sub` keying, the username claim in one transaction with case-insensitive uniqueness, and account deletion removing sessions, saves and unused vouchers. All three are covered by mocks, a fake store and a fake backend only.
+**Deviations**: Files outside the story's original `## Files` list were needed (extra net and UI modules, `playwright.config.ts`, `vitest.config.ts`, the root `tsconfig.json`, `supabase/config.toml`, the dependency files); the list now names all 41. Advisory, logged as TD-008 to TD-011: the migration and the Deno function have never run; the username check has no rate limit; loading the whole `@afecto/core` under Deno is unsolved; player-facing wording is in code, not a localization file.
+**Test Evidence**: `supabase/functions/_shared/api.test.ts`, `supabase/functions/_shared/migrations.test.ts`, `apps/game/src/net/*.test.ts`, `apps/game/src/ui/usernameMessages.test.ts`, `e2e/sign-in.spec.ts`; screenshots in `production/qa/evidence/story-005-google-sign-in-username-saves/`. Tests are waived at qa.level minimal, and were written because the story asks for them.
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- Backend (`supabase/`): error codes and statuses; save versions (0 means no save, +1 per save, a conflict returns the server copy); 256 KB edge limit with the database allowing 2x; shallow save-shape check; reserved and blocked words match as substrings; placeholder block words to be replaced by Afecto; used vouchers kept on deletion with the player link removed; the auth user is deleted too; `GET /me` returns only the username; every database function is service-role only; CORS open unless `ALLOWED_ORIGIN` is set; `verify_jwt` off in `config.toml` with the function checking every token itself · kept 2026-11-29
+- Player-facing (`apps/game/src/ui/`, `net/`): 400 ms username check, 20-character input cap, short message wording, the "Two saves found" dialog, a HUD gear with Settings (sign out on this device only, delete with a second confirm), nothing drawn before sign-in, a "not set up" card, prototype import clamped to sane ranges and removed after importing · kept 2026-11-29
+- Technical: `@supabase/supabase-js` pinned to exactly 2.119.0; Google's own button in a 44 px wrapper with a nonce; per-player local save caches used only when the cloud is unreachable; saves sent 1.5 s after the last change; the e2e config builds and serves the game on port 5190 · kept 2026-11-29

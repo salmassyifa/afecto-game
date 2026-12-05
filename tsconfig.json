@@ -5,6 +5,7 @@
     { "path": "packages/core" },
     { "path": "apps/game" },
     { "path": "apps/redeem" },
-    { "path": "e2e" }
+    { "path": "e2e" },
+    { "path": "supabase" }
   ]
 }

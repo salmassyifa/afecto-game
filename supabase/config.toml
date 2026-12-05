@@ -1,0 +1,7 @@
+# Minimal Supabase CLI config. `supabase init` can extend it; keep this section.
+project_id = "afecto-brew-bond"
+
+# The router verifies the session itself (and CORS preflight carries no token), so the platform's
+# JWT check is off. Without this, deploys would depend on remembering --no-verify-jwt.
+[functions.api]
+verify_jwt = false
