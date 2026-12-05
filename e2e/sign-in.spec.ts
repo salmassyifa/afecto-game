@@ -268,10 +268,14 @@ test.describe('sign-in flow', () => {
       baseURL: new URL(page.url()).origin,
       viewport: page.viewportSize(),
     });
+    // The player has moved on from the first device. Closing it also stops its software-rendered
+    // 3D scene, which otherwise competes with the second device for the CPU on CI.
+    await page.close();
     const page2 = await other.newPage();
     await open(page2, be);
     await googleButton(page2).click();
-    await expect(hud(page2)).toContainText('🪙 640');
+    // A full sign-in, /me, /save and a world build on software WebGL: give it more than 5 s.
+    await expect(hud(page2)).toContainText('🪙 640', { timeout: 15_000 });
     await other.close();
   });
 

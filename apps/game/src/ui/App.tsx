@@ -67,11 +67,21 @@ export function App() {
   playerRef.current = session?.playerId ?? null;
 
   // Session: restore on boot, then follow sign-in, username claim and sign-out.
+  // A player can tap "Continue with Google" before the boot check returns; once a session change
+  // has arrived, the (older) boot result must not overwrite it.
   useEffect(() => {
-    const stop = subscribe(setSession);
+    let changed = false;
+    const stop = subscribe((s) => {
+      changed = true;
+      setSession(s);
+    });
     getSession()
-      .then(setSession)
-      .catch(() => setSession(null))
+      .then((s) => {
+        if (!changed) setSession(s);
+      })
+      .catch(() => {
+        if (!changed) setSession(null);
+      })
       .finally(() => setBooted(true));
     return stop;
   }, []);
